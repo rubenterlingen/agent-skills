@@ -1,0 +1,9 @@
+{
+  "name": "agent-skills",
+  "description": "Ruben Terlingen's agent skills: grilling, spec and ticket flows, TDD, code review, domain modelling and more.",
+  "author": {
+    "name": "Ruben Terlingen"
+  },
+  "repository": "https://github.com/rubenterlingen/agent-skills",
+  "skills": ["./.agents/skills/"]
+}
