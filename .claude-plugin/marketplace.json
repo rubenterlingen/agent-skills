@@ -1,0 +1,14 @@
+{
+  "name": "rubenterlingen",
+  "owner": {
+    "name": "Ruben Terlingen"
+  },
+  "description": "Ruben Terlingen's agent skills as an installable plugin.",
+  "plugins": [
+    {
+      "name": "agent-skills",
+      "source": "./",
+      "description": "Ruben Terlingen's agent skills: grilling, spec and ticket flows, TDD, code review, domain modelling and more."
+    }
+  ]
+}
