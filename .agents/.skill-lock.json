@@ -325,6 +325,24 @@
       "skillFolderHash": "02ea78e57bd4214a30bda5215e409ef6f7f25e45",
       "installedAt": "2026-10-30T09:21:50.979Z",
       "updatedAt": "2026-11-13T09:43:40.118Z"
+    },
+    "chief-of-staff": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "skillPath": "skills/in-progress/chief-of-staff/SKILL.md",
+      "skillFolderHash": "58e0a4122260ba45c150d8201dad2d6de4153d18",
+      "installedAt": "2026-11-18T16:50:00.000Z",
+      "updatedAt": "2026-11-18T16:50:00.000Z"
+    },
+    "software-factory": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "skillPath": "skills/in-progress/software-factory/SKILL.md",
+      "skillFolderHash": "2a146bd4f7d68ff44d8dfdad8d6e5bc369ac931c",
+      "installedAt": "2026-11-18T16:50:00.000Z",
+      "updatedAt": "2026-11-18T16:50:00.000Z"
     }
   },
   "dismissed": {
