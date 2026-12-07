@@ -314,16 +314,6 @@
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-10-19T11:42:08.975Z"
     },
-    "tuicr": {
-      "commit": "90c49c5a142dbe3fae3c2a4ec08550f2a6e09f57",
-      "installedAt": "2026-12-07T08:55:44.417Z",
-      "skillFolderHash": "db52cd63cc78848184fa5ed2adb19d3be6a34d0e",
-      "skillPath": "skills/tuicr/SKILL.md",
-      "source": "agavra/tuicr",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/agavra/tuicr.git",
-      "updatedAt": "2026-12-07T08:55:44.417Z"
-    },
     "wait-what": {
       "installedAt": "2026-10-19T11:42:08.975Z",
       "pluginName": "mattpocock-skills",
