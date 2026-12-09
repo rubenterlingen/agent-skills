@@ -10,7 +10,7 @@ Plan one **ticket** in this chat, so that a fresh agent can build it from the ti
 
 Read the workspace's `AGENTS.md` first. It names the ticket tracker and its ticket shape, the ticket states, the docs planning loads, the branch and worktree conventions, and the git host. Where it differs from this skill, it wins.
 
-If the tool can run a skill as a custom mode and this chat isn't in one, tell the user once, at the start: a long planning session stays closer to the skill when it runs as a mode.
+If the tool can run a skill as a custom mode and this chat isn't in one, tell the user once, at the start: a mode keeps the skill's instructions in force on every turn, where an attached skill fades as a long planning session grows.
 
 ## 1. Fetch the ticket
 
@@ -21,6 +21,8 @@ Fetch the ticket the user names and state its title. Without a reference, ask fo
 Create the ticket's branch and its worktree, named per the workspace, in the repo the work lands in, and push the branch. Glossary and ADR edits land in this worktree, leaving the shared main checkout untouched; implementation continues on the same branch, so docs and code share one PR.
 
 ## 3. Grill
+
+Before the first round, search the git host's open PRs and remote branches for the code and endpoints the ticket touches. Bring each overlap into the first round: another team's work can change the scope and the merge order.
 
 Run `grill-with-docs`, loading only the docs the workspace names for planning, plus the ADRs that touch the planned area.
 
