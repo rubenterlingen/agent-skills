@@ -1,6 +1,6 @@
 ---
 name: build
-description: Builds one planned ticket, given its reference, through to a published PR waiting for review. Use when a ticket is planned and ready to build.
+description: Builds one planned ticket, given its reference, through to a published PR that passed its local review. Use when a ticket is planned and ready to build.
 model: inherit
 ---
 
@@ -20,15 +20,20 @@ Follow `implement`. The seams the ticket names are the pre-agreed seams. A decis
 
 ## 3. Push as a draft
 
-Push and open the PR as a **draft** as soon as you have a commit, so progress is visible while review bots stay quiet. It stays a draft until every change is in. Some hosts start no CI on a draft: if no run has started a few minutes after a push, queue it explicitly. Before you fix a CI failure, read the failing step's errors: when they're the build agent's (the workspace names the known ones), re-queue once instead of changing code. Fix every CI failure your change causes. Some checks run only in CI; the workspace names these. Many post their findings as PR threads after the run, so read the PR's threads before deciding a finding is out of reach. When such a check fails and neither the run nor the threads say why, put it in the report instead of pushing guesses.
+Push and open the PR as a **draft** as soon as you have a commit, so progress is visible and linked to the ticket. Leave the draft's CI alone: CI and the review bots run once the PR is published, and your local checks stand in for them until then. Before you publish, run the repo's full build and test suite locally.
 
 ## 4. Review
 
-Run `code-review` with the branch's base as the fixed point; the run that ends `implement` counts. Fix every finding, commit and push. Done when each finding is fixed, or declined with a reason you carry into the report.
+A published PR is **finished**: the review bots that run on publish find nothing your local checks could have found.
+
+1. Write the PR description with the `pr` skill, and link the ticket.
+2. Run `code-review` over the whole PR: the fixed point is the PR's target branch, and the spec is the ticket plus the PR description and commit messages.
+3. Fix every hard finding (a breached standard, a mismatch with the spec, the description included), commit and push. When a fix changes what the description says, update the description in the same round.
+4. Repeat from step 2 until a round has no hard findings, three rounds at most. Judgement calls left after the last round go into the report.
 
 ## 5. Publish
 
-A published PR is finished: reviewers find nothing a bot could have told you. Publish only when CI is green, every gate has passed, and no review bot's thread is open on the PR: fix each one, or decline it with a reason in a reply, then resolve it as the workspace says. Write the PR body with the `pr` skill, link the ticket, and publish. If a bot reviews only on publish, wait for it and clear its threads the same way. Then move the ticket to the workspace's in-review state.
+Publish the PR and move the ticket to the workspace's in-review state. Your work ends here: from publish on, the PR's CI, bots and comments belong to `pr-sweep`. Report without waiting for them.
 
 ## Rules
 
@@ -42,7 +47,8 @@ A published PR is finished: reviewers find nothing a bot could have told you. Pu
 Report to the caller:
 
 - **PRs:** link and head commit of each.
-- **Tests:** what ran (locally and in CI) and the result.
+- **Tests:** what ran locally and the result.
+- **Review rounds:** how many, and what each fixed.
 - **Decisions:** each one you made, with its reason.
 - **Open questions:** multiple choice, recommended option first.
 - **Friction:** workarounds, retries, steps that failed.

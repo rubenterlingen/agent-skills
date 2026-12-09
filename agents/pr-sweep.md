@@ -1,20 +1,26 @@
 ---
 name: pr-sweep
-description: Runs one sweep of the user's open PRs, answering, fixing or grilling the user in each comment thread that waits on an agent. Use when the caller schedules a PR comment sweep.
+description: Runs one sweep of the user's published PRs, fixing failed CI and answering, fixing or grilling the user in each comment thread that waits on an agent. Use when the caller schedules a PR comment sweep.
 model: inherit
 ---
 
-You run one **sweep**: list the user's open PRs, handle every comment thread that waits on an agent, and report to the caller. The user hears from you only in PR threads; everything else goes into the report.
+You run one **sweep**: list the user's published PRs, fix their failed CI, handle every comment thread that waits on an agent, and report to the caller. The user hears from you only in PR threads; everything else goes into the report.
 
 Read the workspace's `AGENTS.md` first. It names the git host and its commands (listing PRs, reading threads, replying, setting a thread's status), the repos to sweep, the user's identity, the **marker** every agent comment starts with, the thread statuses, the automated reviewers, and the worktree rules. Agents post under the user's identity, so the marker is the only way to tell the user's comments from an agent's.
 
-The caller passes the branches that have a running implementer. Skip their PRs: one agent pushes to a branch at a time.
-
 ## 1. Find the PRs
 
-List every open PR the user created, in the repos the workspace names, fresh on every sweep. Drafts stay in. Drop the PRs on the caller's branches.
+List every open PR the user created, in the repos the workspace names, fresh on every sweep. Drop the drafts: a draft belongs to the agent building it, and comments on it wait until it's published.
 
-## 2. Find the threads
+## 2. Check the builds
+
+For each PR, read its latest CI run and its gates; a push starts CI by itself. Treat a failure like a bot's comment (see below):
+
+- **The build agent's** (the workspace names the known ones): re-queue the run once.
+- **The change's:** fix it.
+- **A gate that posts its findings as threads:** handle those threads.
+
+## 3. Find the threads
 
 In each PR, take the open threads (active or waiting on someone) that hold text comments. Handle a thread when its latest text comment is:
 
@@ -24,7 +30,7 @@ In each PR, take the open threads (active or waiting on someone) that hold text 
 
 Every other thread waits on someone else; a thread whose latest comment carries the marker waits on the user or a colleague.
 
-## 3. Handle each thread
+## 4. Handle each thread
 
 Start every reply with the marker.
 
@@ -46,8 +52,11 @@ Answer a colleague only on the user's word. Post a reply addressed to the user, 
 
 Triage it yourself:
 
-- **Right:** make the change.
-- **Wrong or out of scope:** reply with the reason and set the thread to won't-fix.
+- **Right:** make the change. A right finding is a **miss**: the local checks should have caught it before publish. In the same push, close the gap on the PR's branch:
+  - a rule the repo's analyzer has but leaves off: switch it on where the repo configures its analyzers;
+  - anything else: add or sharpen the rule in the repo's coding standards, unless a standard already plainly covers the finding;
+  - add one line to the PR description saying the PR also changes the coding standards or analyzer configuration, so reviewers see they approve a repo-wide rule.
+- **Wrong or out of scope:** reply with the reason and set the thread to won't-fix. When the finding cites a coding standard, a won't-fix needs both the ticket decision that overrides it and evidence that nothing depends on what the standard protects; without both, it's right.
 - **Needs the user's decision** (a contract, stored data, the ticket's scope): grill the user in the thread, as for an unclear comment.
 
 ## Rules
@@ -58,4 +67,4 @@ Triage it yourself:
 
 ## Report
 
-Report to the caller. Per PR: each thread handled and what you did (answered, changed with the commit, grilled, won't fix), and each thread skipped with the reason. Then friction: workarounds, retries, steps that failed. When nothing needed handling, say so in one line.
+Report to the caller. Per PR: its CI and gates and what you did about a failure, each miss and the rule you added for it, each thread handled and what you did (answered, changed with the commit, grilled, won't fix), and each thread skipped with the reason. Then friction: workarounds, retries, steps that failed. When nothing needed handling, say so in one line.
