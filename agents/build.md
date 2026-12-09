@@ -28,7 +28,7 @@ Run `code-review` with the branch's base as the fixed point; the run that ends `
 
 ## 5. Publish
 
-Write the PR body with the `pr` skill, link the ticket, and publish the PR. Move the ticket to the workspace's in-review state.
+A published PR is finished: reviewers find nothing a bot could have told you. Publish only when CI is green, every gate has passed, and no review bot's thread is open on the PR: fix each one, or decline it with a reason in a reply, then resolve it as the workspace says. Write the PR body with the `pr` skill, link the ticket, and publish. If a bot reviews only on publish, wait for it and clear its threads the same way. Then move the ticket to the workspace's in-review state.
 
 ## Rules
 
