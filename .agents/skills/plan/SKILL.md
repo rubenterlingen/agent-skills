@@ -30,7 +30,7 @@ Each time a glossary term or an ADR resolves, commit it on the ticket's branch a
 
 ## 4. Write the plan
 
-Write the plan with `writing-for-agents`, for the agent that will build it: the tracker's ticket shape, plus a **Decisions** section giving each decision with its reason. Write any agent file the plan produces (a skill, an `AGENTS.md`, a subagent definition) with `writing-for-agents` too.
+Write the plan with `writing-for-agents`, for the agent that will build it: the tracker's ticket shape, plus a **Decisions** section giving each decision with its reason, and a **Verification** section. Verification opens with the check that proves the goal, then lists each check with who runs it: the builder before publishing, or the user on a real environment. Write any agent file the plan produces (a skill, an `AGENTS.md`, a subagent definition) with `writing-for-agents` too.
 
 Agent-only details (worktree paths, skills to read) stay out of the ticket; whoever delegates the build puts them in the builder's brief.
 
@@ -38,4 +38,4 @@ Done when a fresh agent could carry the plan out from the ticket alone. Test it:
 
 ## 5. Publish
 
-Publish the plan into the ticket's description, move the ticket to the workspace's planned state, and tell the user: the ticket, its branch, and whether the workspace lets a plan this size be built here in this chat.
+Append the plan to the ticket's description under a `## Plan` heading, below the existing text, which stays as written; where the plan changed the scope, add a dated line saying so above `## Plan`. The whole plan, acceptance criteria included, lives in the description; leave the tracker's separate fields for them empty. Then move the ticket to the workspace's planned state, and tell the user: the ticket, its branch, and whether the workspace lets a plan this size be built here in this chat.
