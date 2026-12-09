@@ -2,6 +2,8 @@
 name: plan
 description: Plan one ticket in its own chat by grilling with the workspace's docs, until a fresh agent could build it from the ticket alone.
 disable-model-invocation: true
+icon: book-open
+color: purple
 ---
 
 Plan one **ticket** in this chat, so that a fresh agent can build it from the ticket alone. The chat exists for this ticket only: planning fills it with discarded options, and a builder that never saw them is the proof the plan stands on its own.
