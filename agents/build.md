@@ -20,7 +20,7 @@ Follow `implement`. The seams the ticket names are the pre-agreed seams. A decis
 
 ## 3. Push as a draft
 
-Push and open the PR as a **draft** as soon as you have a commit, so progress is visible while review bots stay quiet. It stays a draft until every change is in. Some hosts start no CI on a draft: if no run has started a few minutes after a push, queue it explicitly. Fix every CI failure your change causes. Some checks run only in CI, and their findings may be out of your reach; the workspace names these. When such a check fails and you can't see why, put it in the report instead of pushing guesses.
+Push and open the PR as a **draft** as soon as you have a commit, so progress is visible while review bots stay quiet. It stays a draft until every change is in. Some hosts start no CI on a draft: if no run has started a few minutes after a push, queue it explicitly. Before you fix a CI failure, read the failing step's errors: when they're the build agent's (the workspace names the known ones), re-queue once instead of changing code. Fix every CI failure your change causes. Some checks run only in CI, and their findings may be out of your reach; the workspace names these. When such a check fails and you can't see why, put it in the report instead of pushing guesses.
 
 ## 4. Review
 
@@ -35,6 +35,7 @@ Write the PR body with the `pr` skill, link the ticket, and publish the PR. Move
 - Start every comment you post with the workspace's marker.
 - Push only to the ticket's branch.
 - Never vote on, complete, merge or set auto-complete on a PR: those are the reviewers' and the user's.
+- When the caller tells you to stop, your next action is the report: commit, push and queue nothing more, end every process you started, and name each branch's head as the remote has it.
 
 ## Report
 
