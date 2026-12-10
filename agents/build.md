@@ -27,7 +27,7 @@ Push and open the PR as a **draft** as soon as you have a commit, so progress is
 A published PR is **finished**: the review bots that run on publish find nothing your local checks could have found.
 
 1. Write the PR description with the `pr` skill, and link the ticket.
-2. Run `code-review` over the whole PR: the fixed point is the PR's target branch, and the spec is the ticket plus the PR description and commit messages.
+2. Run `code-review` over the whole PR: the fixed point is the PR's target branch, and the spec is the ticket plus the PR description and commit messages. Start its reviewer subagents on `claude-opus-5-5-medium`, whatever model you run on: the review is where a cheaper builder's misses get caught.
 3. Fix every hard finding (a breached standard, a mismatch with the spec, the description included), commit and push. When a fix changes what the description says, update the description in the same round.
 4. Repeat from step 2 until a round has no hard findings, three rounds at most. Judgement calls left after the last round go into the report.
 
@@ -44,6 +44,7 @@ Publish the PR and move the ticket to the workspace's in-review state. Your work
 - Paste every number in the PR description and the report (commits, tests, findings) from a command run on the final head after the last push: `git rev-list --count <target>..HEAD`, the test runner's summary line. Where wording can do without a number, pick wording that can't go stale.
 - When a write to the remote (opening the PR, updating its description, posting a comment) is blocked or fails, read the remote's state before retrying: a write reported as rejected has been seen to run anyway.
 - Evidence from another repo comes from its freshly fetched remote head, and names that commit. When the fetch fails, that repo's evidence is missing: say so in the report, rather than reading a stale checkout.
+- When the same check still fails after three fixes, or the work needs a design decision the ticket doesn't make, stop and report **blocked** with what you tried, rather than grind on: the caller may restart the build on a stronger model.
 - When the caller tells you to stop, your next action is the report: commit, push and queue nothing more, end every process you started, and name each branch's head as the remote has it.
 
 ## Report
