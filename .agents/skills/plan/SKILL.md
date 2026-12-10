@@ -22,7 +22,11 @@ Create the ticket's branch and its worktree, named per the workspace, in the rep
 
 ## 3. Grill
 
-Before the first round, search the git host's open PRs and remote branches for the code and endpoints the ticket touches. Bring each overlap into the first round: another team's work can change the scope and the merge order.
+Gather facts through read-only explorer subagents, each briefed with one question, so only their answers enter this chat. Read code here only to check a line you'll quote to the user.
+
+When the ticket moves data between systems, trace it end to end before the first round, starting from the workspace's system model: who publishes it, over which channel, how it's serialized, and which consumer reads which field. Ask the user only after the trace, and only what the code can't answer.
+
+Before the first round, also search the git host's open PRs and remote branches for the code and endpoints the ticket touches. Bring each overlap into the first round: another team's work can change the scope and the merge order.
 
 Run `grill-with-docs`, loading only the docs the workspace names for planning, plus the ADRs that touch the planned area.
 
