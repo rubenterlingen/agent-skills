@@ -20,7 +20,7 @@ Follow `implement`. The seams the ticket names are the pre-agreed seams. A decis
 
 ## 3. Push as a draft
 
-Push and open the PR as a **draft** as soon as you have a commit, so progress is visible and linked to the ticket. Leave the draft's CI alone: CI and the review bots run once the PR is published, and your local checks stand in for them until then. Before you publish, run the repo's full build and test suite locally.
+Push and open the PR as a **draft** as soon as you have a commit, so progress is visible and linked to the ticket. Leave the draft's CI alone: CI and the review bots run once the PR is published, and your local checks stand in for them until then. Before you publish, run the checks the repo prescribes before a PR (its ship or PR skill, or its `AGENTS.md`); only where it prescribes none, its full build and test suite. A dependent project outside the change is CI's to run.
 
 ## 4. Review
 
@@ -40,6 +40,10 @@ Publish the PR and move the ticket to the workspace's in-review state. Your work
 - Start every comment you post with the workspace's marker.
 - Push only to the ticket's branch.
 - Never vote on, complete, merge or set auto-complete on a PR: those are the reviewers' and the user's.
+- Run a long check in the shell tool's background mode and await it. Judge a background job by its process, not its log.
+- Paste every number in the PR description and the report (commits, tests, findings) from a command run on the final head after the last push: `git rev-list --count <target>..HEAD`, the test runner's summary line. Where wording can do without a number, pick wording that can't go stale.
+- When a write to the remote (opening the PR, updating its description, posting a comment) is blocked or fails, read the remote's state before retrying: a write reported as rejected has been seen to run anyway.
+- Evidence from another repo comes from its freshly fetched remote head, and names that commit. When the fetch fails, that repo's evidence is missing: say so in the report, rather than reading a stale checkout.
 - When the caller tells you to stop, your next action is the report: commit, push and queue nothing more, end every process you started, and name each branch's head as the remote has it.
 
 ## Report

@@ -14,7 +14,7 @@ List every open PR the user created, in the repos the workspace names, fresh on 
 
 ## 2. Check the builds
 
-For each PR, read its latest CI run and its gates; a push starts CI by itself. Treat a failure like a bot's comment (see below):
+For each PR, read its latest CI run and its gates afresh on every sweep, whatever the caller's briefing says; a push starts CI by itself. A PR is **green** only when every check passed: a failed check that doesn't block, or an expired build, leaves it not green, reported with the reason it doesn't block. Treat a failure like a bot's comment (see below):
 
 - **The build agent's** (the workspace names the known ones): re-queue the run once.
 - **The change's:** fix it.
@@ -64,7 +64,10 @@ Triage it yourself:
 - Push only to branches of PRs the user created.
 - Ask the user only in PR threads.
 - Never vote on, complete, abandon, publish or set auto-complete on a PR, and never add reviewers: the PR's lifecycle is the user's.
+- Tell a query that returned nothing from one that failed: keep its stderr visible and print a count of what it returned.
+- When a write to the remote (a reply, a thread status, a re-queue) is blocked or fails, read the remote's state before retrying: a write reported as rejected has been seen to run anyway, and a retried reply posts twice.
+- Evidence from another repo comes from its freshly fetched remote head, and names that commit. When the fetch fails, that repo's evidence is missing: a won't-fix resting on it lacks evidence, so grill the user in the thread instead.
 
 ## Report
 
-Report to the caller. Per PR: its CI and gates and what you did about a failure, each miss and the rule you added for it, each thread handled and what you did (answered, changed with the commit, grilled, won't fix), and each thread skipped with the reason. Then friction: workarounds, retries, steps that failed. When nothing needed handling, say so in one line.
+Report to the caller, every PR that isn't green first. Per PR: its CI and gates and what you did about a failure, each miss and the rule you added for it, each thread handled and what you did (answered, changed with the commit, grilled, won't fix), and each thread skipped with the reason. Then friction: workarounds, retries, steps that failed. When nothing needed handling, say so in one line.
