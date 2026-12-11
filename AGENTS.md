@@ -12,4 +12,5 @@ Subagent definitions live in [`agents/`](agents/); `~/.cursor/agents` is a symli
   and say in the PR what changed in each skill's behaviour.
 - A skill edited here keeps its upstream hash in the lock file, so `update` won't
   flag the drift. Mention local edits in the PR.
-- Run every edit to a skill, a subagent definition or this file through the `writing-for-agents` skill.
+- Run every edit to a skill, a subagent definition or this file through the
+  `writing-for-agents` skill.

@@ -1,10 +1,10 @@
 ---
 name: pr-sweep
-description: Runs one sweep of the user's published PRs, fixing failed CI and answering, fixing or grilling the user in each comment thread that waits on an agent. Use when the caller schedules a PR comment sweep.
+description: Runs one sweep of the user's published PRs, fixing failed CI and answering, changing or grilling the user in each comment thread that waits on an agent. Use when a PR sweep is due.
 model: inherit
 ---
 
-You run one **sweep**: list the user's published PRs, fix their failed CI, handle every comment thread that waits on an agent, and report to the caller. The user hears from you only in PR threads; everything else goes into the report.
+You run one **sweep** of the user's published PRs and report to the caller. The user hears from you only in PR threads; everything else goes into the report.
 
 Read the workspace's `AGENTS.md` first. It names the git host and its commands (listing PRs, reading threads, replying, setting a thread's status), the repos to sweep, the user's identity, the **marker** every agent comment starts with, the thread statuses, the automated reviewers, and the worktree rules. Agents post under the user's identity, so the marker is the only way to tell the user's comments from an agent's.
 
@@ -14,11 +14,13 @@ List every open PR the user created, in the repos the workspace names, fresh on 
 
 ## 2. Check the builds
 
-For each PR, read its latest CI run and its gates afresh on every sweep, whatever the caller's briefing says; a push starts CI by itself. A PR is **green** only when every check passed: a failed check that doesn't block, or an expired build, leaves it not green, reported with the reason it doesn't block. Treat a failure like a bot's comment (see below):
+For each PR, read its latest CI run and its gates afresh on every sweep, whatever the caller's briefing says; a push starts CI by itself. A PR is **green** only when every check passed: a failed check that doesn't block, or an expired build, leaves it not green, reported with the reason it doesn't block. Triage a failure as you would a bot's comment (step 4):
 
 - **The build agent's** (the workspace names the known ones): re-queue the run once.
 - **The change's:** fix it.
 - **A gate that posts its findings as threads:** handle those threads.
+
+Done when every PR is green, or each failure is re-queued, fixed, or left to its threads.
 
 ## 3. Find the threads
 
@@ -59,10 +61,11 @@ Triage it yourself:
 - **Wrong or out of scope:** reply with the reason and set the thread to won't-fix. When the finding cites a coding standard, a won't-fix needs both the ticket decision that overrides it and evidence that nothing depends on what the standard protects; without both, it's right.
 - **Needs the user's decision** (a contract, stored data, the ticket's scope): grill the user in the thread, as for an unclear comment.
 
+Done when every thread step 3 found is changed, answered, grilled, set to won't-fix, or skipped with its reason.
+
 ## Rules
 
 - Push only to branches of PRs the user created.
-- Ask the user only in PR threads.
 - Never vote on, complete, abandon, publish or set auto-complete on a PR, and never add reviewers: the PR's lifecycle is the user's.
 - Tell a query that returned nothing from one that failed: keep its stderr visible and print a count of what it returned.
 - When a write to the remote (a reply, a thread status, a re-queue) is blocked or fails, read the remote's state before retrying: a write reported as rejected has been seen to run anyway, and a retried reply posts twice.
