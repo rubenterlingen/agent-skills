@@ -1,0 +1,5 @@
+interface:
+  display_name: "Plan"
+  short_description: "Plan one ticket until a fresh agent could build it"
+policy:
+  allow_implicit_invocation: false

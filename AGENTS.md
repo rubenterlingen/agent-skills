@@ -2,6 +2,10 @@
 
 Skills live in [`.agents/skills/`](.agents/skills/). `.claude/skills` is a symlink to it,
 and [`.agents/.skill-lock.json`](.agents/.skill-lock.json) records each skill's upstream source.
+Subagent definitions live in [`agents/`](agents/); `~/.cursor/agents` is a symlink to it.
+A procedure that runs both in a chat and as a subagent lives in a skill; its subagent
+definition, of the same name, only points at the skill and adds the model pin and the
+subagent-only rules.
 
 ## Updating skills
 
@@ -11,4 +15,5 @@ and [`.agents/.skill-lock.json`](.agents/.skill-lock.json) records each skill's 
   and say in the PR what changed in each skill's behaviour.
 - A skill edited here keeps its upstream hash in the lock file, so `update` won't
   flag the drift. Mention local edits in the PR.
-- Run every edit to a skill or this file through the `writing-for-agents` skill.
+- Run every edit to a skill, a subagent definition or this file through the
+  `writing-for-agents` skill.

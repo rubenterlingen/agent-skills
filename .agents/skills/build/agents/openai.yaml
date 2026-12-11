@@ -1,0 +1,5 @@
+interface:
+  display_name: "Build"
+  short_description: "Build one planned ticket through to a published PR"
+policy:
+  allow_implicit_invocation: false
