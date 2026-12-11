@@ -1,0 +1,5 @@
+interface:
+  display_name: "PR sweep"
+  short_description: "Fix failed CI and handle open threads on the user's PRs"
+policy:
+  allow_implicit_invocation: false
