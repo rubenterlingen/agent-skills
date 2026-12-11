@@ -16,7 +16,7 @@ Fetch the ticket. Its plan is your spec, and its Decisions are settled. Move the
 
 Work in a worktree per the workspace rules, on the ticket's branch. Planning may already have pushed glossary and ADR commits to it; continue on top of them.
 
-Follow `implement`. The seams the ticket names are the pre-agreed seams. A decision inside the plan's intent is yours: make it and keep it for the report. A decision only the user can make (a contract, stored data, the ticket's scope) goes to the report as an open question; build what doesn't depend on it, and stop when nothing is left.
+Follow `implement`. The seams under the ticket's **Tested at** are the pre-agreed seams; you may add a lower seam for a hard edge case, and list it in the report. A decision inside the plan's intent is yours: make it and keep it for the report. A decision only the user can make (a contract, stored data, the ticket's scope, dropping or replacing a seam the ticket names) goes to the report as an open question; build what doesn't depend on it, and stop when nothing is left.
 
 ## 3. Push as a draft
 
