@@ -46,13 +46,25 @@ Classify the actual claim separately from its severity. If a simulation proves o
 - **Unconfirmed:** a necessary assumption remains unverified. Ask a question, not for a fix.
 - **Dismissed:** contradicted by evidence or outside the agreed scope.
 
-Only request changes for reproduced or established findings attributable to the PR. For a local fix, apply the exact non-overlapping suggestions together to a clean copy of the reviewed head, build and run relevant tests. If verification is blocked, offer prose instead. Discard only your own experiments.
+Only request changes for reproduced or established findings attributable to the PR. For a behavioural defect, explain the trigger, actual behaviour, impact and expected outcome. Where practical, supply a minimal regression test that fails for the expected reason on the reviewed head. Try a temporary fix to confirm it goes green, even if you'll share only the test. State exactly what you verified.
+
+Apply proposed fixes and tests together in a clean copy, build and run relevant checks. If you can't verify the code, offer prose instead. Discard only your own experiments.
 
 ## 4. Agree with the user
 
 Wait for all relevant investigations. Report verified findings by severity, evidence, impact and location, noting significant dismissals and unresolved limits. Give a recommendation, not a vote. If there's nothing to post, record the review and stop.
 
+Choose the least intrusive feedback that gives the author what they need:
+
+1. **Question** for unclear intent. Stop there until answered. A question never warrants a contribution PR.
+2. **Comment** when explanation and evidence suffice.
+3. **Tested inline suggestions** for directly applicable changes. Prefer several non-overlapping suggestions, even across files, when practical to apply together.
+4. **Copyable example** in a comment for code that doesn't fit inline, including a short new test file. Give its path and, for a failing test, the observed failure.
+5. **Contribution PR** only as a last resort when reconstructing the change from comments would materially burden the author. Explain why the lighter options fall short. File count alone isn't a reason.
+
 Use `grilling` to propose one decision per finding. Show the exact thread target, comment or reply, tested suggestion and any proposed thread status change. Prefer replying to an existing discussion over starting a duplicate. Include the workspace's marker in the preview. Let the user accept all, select individual actions, revise or decline. Wait for explicit approval of the final wording and actions. Approval of a review process is not approval to post. Approving a reply alone never authorizes reopening or resolving its thread.
+
+For a contribution PR, separately show the diff, test results, proposed title, description and target (the author's source branch). Obtain explicit approval of the scope and target before pushing a separate branch from the reviewed head or opening the PR. Leave adoption to the author; offering a fix doesn't resolve the finding.
 
 ## 5. Publish only approved actions
 
