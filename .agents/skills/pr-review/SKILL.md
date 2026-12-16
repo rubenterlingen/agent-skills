@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 Review one PR on the user's behalf. Keep the conversation and publishing here. Delegate investigation to fresh, read-only reviewers in the background where supported. Only experiment in disposable copies. Leave the author's branch untouched. The user alone votes and merges.
 
+When the user authorizes further investigation or preparation, start it in that turn. Report work as underway only after it has started; if blocked, name the blocker.
+
 ## 1. Pin the review
 
 Read the workspace and repo instructions for the host, worktrees, tracker, checks and posting conventions. Ask for the PR if missing. Fetch its target and head SHAs, description, linked requirements, all non-deleted discussions (including resolved ones) and checks for this revision. Distinguish a stale green build from one covering this head.
@@ -48,7 +50,7 @@ Classify the actual claim separately from its severity. If a simulation proves o
 
 Only request changes for reproduced or established findings attributable to the PR. For a behavioural defect, explain the trigger, actual behaviour, impact and expected outcome. Where practical, supply a minimal regression test that fails for the expected reason on the reviewed head. Try a temporary fix to confirm it goes green, even if you'll share only the test. State exactly what you verified.
 
-Apply proposed fixes and tests together in a clean copy, build and run relevant checks. If you can't verify the code, offer prose instead. Discard only your own experiments.
+Verify the exact code the author will receive. Apply inline replacements together to a clean copy of the reviewed head, preserving any existing lines used as insertion anchors. Build and run relevant checks. Distinguish a regression test that intentionally fails on the reviewed head from suggestions that pass together. If you can't verify the code, offer prose instead. Discard only your own experiments.
 
 ## 4. Agree with the user
 
@@ -62,13 +64,17 @@ Choose the least intrusive feedback that gives the author what they need:
 4. **Copyable example** in a comment for code that doesn't fit inline, including a short new test file. Give its path and, for a failing test, the observed failure.
 5. **Contribution PR** only as a last resort when reconstructing the change from comments would materially burden the author. Explain why the lighter options fall short. File count alone isn't a reason.
 
-Use `grilling` to propose one decision per finding. Show the exact thread target, comment or reply, tested suggestion and any proposed thread status change. Prefer replying to an existing discussion over starting a duplicate. Include the workspace's marker in the preview. Let the user accept all, select individual actions, revise or decline. Wait for explicit approval of the final wording and actions. Approval of a review process is not approval to post. Approving a reply alone never authorizes reopening or resolving its thread.
+Use `grilling` to propose one decision per finding. A finding can need several threads when suggestions replace different ranges. Group them for approval, show both counts and flag suggestions that must be applied together. Show each file and range or existing thread, exact wording including the workspace marker, and complete tested code inline or via a local preview. Prefer replying to an existing discussion over starting a duplicate.
+
+Let the user accept all, select individual actions, revise or decline. Wait for explicit approval of the final wording and actions. Approval of a review process is not approval to post. Approving a reply alone never authorizes reopening or resolving its thread.
 
 For a contribution PR, separately show the diff, test results, proposed title, description and target (the author's source branch). Obtain explicit approval of the scope and target before pushing a separate branch from the reviewed head or opening the PR. Leave adoption to the author; offering a fix doesn't resolve the finding.
 
 ## 5. Publish only approved actions
 
-Re-fetch the head, PR state and affected threads before writing. If the head changed, return to step 1 and renew approval. If a discussion changed, reconcile it and reconfirm affected actions. Stop on a closed PR. Anchor inline comments to the reviewed lines. Verify each write on the host, including after an ambiguous failure, before retrying. Report links and any outstanding actions.
+Re-fetch the head, PR state and affected threads before writing. If the head changed, return to step 1 and renew approval. If a discussion changed, reconcile it and reconfirm affected actions. Stop on a closed PR. Anchor inline comments to the reviewed lines.
+
+Read back each action from the host. Match the author, full text (including code), file and range or parent thread, and any approved status change. Record the returned IDs by finding. After partial success or an ambiguous error, reconcile against the host before retrying only confirmed missing actions. If uncertain, stop and report the discrepancy. Report verified counts, links and outstanding actions.
 
 ## 6. Remember locally
 
