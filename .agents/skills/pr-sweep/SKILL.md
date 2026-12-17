@@ -40,7 +40,7 @@ Start every reply with the marker.
 
 Work in the PR's worktree, per the workspace rules; create it on a local branch tracking the PR's branch if it's missing. Read the repo's `AGENTS.md` and skills before changing code. Pull first; when the branch has moved on in a way you can't reconcile, skip the thread and report it.
 
-A **change** means: build, run the affected tests, commit, push, reply with what changed and the commit hash, and set the thread to fixed.
+For every **change**, CI fixes included, exercise the enforcing operation and escalate contradictory evidence as in [build §2](../build/SKILL.md). Commit locally and apply its checks and review gate (§§3–4), including ticket and PR reconciliation for approved behaviour changes. Supply review history, including partial attempts. Keep all rounds local: on escalation leave the remote branch untouched and ask in the thread. Before pushing, refresh target and remote source; on movement reassess within the same round limit. Push only the passing candidate and verify it on the host. Reply with the change and hash and mark only verified fixes fixed.
 
 ### The user's comment
 
@@ -60,7 +60,7 @@ Triage it yourself:
   - a rule the repo's analyzer has but leaves off: switch it on where the repo configures its analyzers;
   - anything else: add or sharpen the rule in the repo's coding standards, unless a standard already plainly covers the finding;
   - add one line to the PR description saying the PR also changes the coding standards or analyzer configuration, so reviewers see they approve a repo-wide rule.
-- **Wrong or out of scope:** reply with the reason and set the thread to won't-fix. When the finding cites a coding standard, a won't-fix needs both the ticket decision that overrides it and evidence that nothing depends on what the standard protects; without both, it's right.
+- **Disproved or explicitly accepted or deferred by the user:** cite the evidence or decision and set the thread to won't-fix. A standards exception also needs the overriding ticket decision and evidence that nothing depends on what the standard protects. Escalate missing evidence or disputed scope to the user.
 - **Needs the user's decision** (a contract, stored data, the ticket's scope): grill the user in the thread, as for an unclear comment.
 
 Done when every thread step 3 found is changed, answered, grilled, set to won't-fix, or skipped with its reason.

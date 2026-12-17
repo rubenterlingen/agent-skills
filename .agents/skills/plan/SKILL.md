@@ -34,7 +34,7 @@ Done when every cross-system flow is traced from publisher to the field its cons
 
 Run `grill-with-docs`, loading only the docs the workspace names for planning, plus the ADRs that touch the planned area. Open with the overlaps from step 3, and ask the user only what the code can't answer.
 
-Agree the test seams in the grilling, by `to-spec`'s step 2: existing seams first, the highest seam possible, as few as possible (ideally one). Propose each with one line on what it catches and what it misses, as `tdd` asks. Name each by its concrete entry point, such as "`GET v1/SmsTemplates` through the BFF's real startup (`WebApplicationFactory`)": a test that wires its own dependencies below the real startup misses a registration the startup lacks.
+Agree the test seams in the grilling, by `to-spec`'s step 2: existing seams first, the highest seam possible, as few as possible (ideally one). Propose each with one line on what it catches and what it misses, as `tdd` asks. Name each by its concrete entry point: a test that wires its own dependencies below the real startup misses a registration the startup lacks.
 
 Each time a glossary term or an ADR resolves, commit it on the ticket's branch and push. Done when the grilling frontier is empty, the user has agreed the seams, and confirms you share an understanding.
 
@@ -47,7 +47,13 @@ Write the plan with `writing-for-agents`, for the agent that will build it: the 
 
 Write any agent file the plan produces (a skill, an `AGENTS.md`, a subagent definition) with `writing-for-agents` too. The ticket holds what any builder needs; agent-only details (worktree paths, skills to read) go in the builder's brief, written by whoever delegates the build.
 
-Done when a fresh agent could carry the plan out from the ticket alone. Test it: give a subagent with a fresh context only the ticket text and ask what it would need answered before building. Fold each answer into the ticket until the list is empty.
+Give a fresh subagent the ticket with the draft plan and read-only access to the codebase, without the planning conversation. Ask:
+
+> Walk through implementation. What must be true for the intended outcome? Challenge material factual premises in both ticket and plan against actual callers. Which guarantees would change, and what still relies on them, including unchanged code? Could every proposed check pass while the outcome is wrong? Give a concrete example if so.
+>
+> What's missing, incorrect or unnecessary? Which behaviour, architecture, scope or verification decisions remain open? Leave ordinary implementation choices to the builder. Return only findings supported by the ticket or code; an empty list is valid.
+
+Reconcile each finding with the evidence from step 3, tracing conflicting claims back to source. Correct factual gaps, return user decisions to grilling and update the draft. Repeat with a fresh checker after material changes. Publish when no substantiated gap remains.
 
 ## 6. Publish
 

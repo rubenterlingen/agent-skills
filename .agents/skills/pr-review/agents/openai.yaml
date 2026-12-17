@@ -1,0 +1,5 @@
+interface:
+  display_name: "PR review"
+  short_description: "Verify PR findings and agree on comments before posting"
+policy:
+  allow_implicit_invocation: false
