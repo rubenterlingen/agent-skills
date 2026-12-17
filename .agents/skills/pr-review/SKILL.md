@@ -14,41 +14,13 @@ Read the workspace and repo instructions for the host, worktrees, tracker, check
 
 Use a clean, detached review worktree at the head. Read the local review record (step 6). Check its PR identity against the host.
 
-- **First review:** review the merge-base of target and head through head.
-- **Follow-up:** review the delta from the last reviewed head to this one, with the full PR for context. Recheck every finding in the record and review threads against the code, replies and relevant experiments, even on resolved threads or without new commits. Classify each as fixed, partially fixed, still present, intentionally unchanged or previously mistaken. Identify new findings separately.
-- **Fall back to a full review** if the baseline is missing, history was rewritten, the target changed in a way that invalidates the comparison or scope changed materially. Still revisit prior threads.
+## 2. Delegate the review
 
-Proceed when the comparison resolves and the review scope is explicit. An empty delta needs only follow-up checks.
+Run [code-review](../code-review/SKILL.md) once per review, including follow-ups without new commits. Use this sibling explicitly; if repo instructions require an older two-axis copy, surface the conflict and stop. Supply pinned refs, last reviewed target and head, record, discussions, checks and the linked requirements plus explicit PR claims as spec.
 
-## 2. Discover candidates
+Match its report to every prior finding: fixed, partially fixed, still present, intentionally unchanged or previously mistaken. Identify new findings separately.
 
-For a non-empty comparison, run the repo's `code-review` skill (otherwise `../code-review/SKILL.md`) and an independent Engineering reviewer in parallel. Supply the pinned comparison, repo and same spec to all three axes, without each other's conclusions. The spec is the linked requirements plus explicit PR claims. Without a ticket, pass those claims as the spec. If neither exists, ask the user and label any unassessed scope.
-
-- **Standards and Spec:** use `code-review`'s two fresh reviewers and keep their reports separate.
-- **Engineering:** ask a fresh reviewer:
-
-> You're responsible for maintaining this change in production. What would have to be true for it to work correctly, and where could those assumptions break down? Trace changed behaviour through the codebase and connected systems. Is the solution necessary, sufficient and proportionate? What could go wrong that the checks or other reviewers might miss?
->
-> For each finding give a concrete scenario, resulting behaviour, impact and file/line evidence. Separate observed facts from assumptions. An empty list is valid.
-
-Keep the separate reports as internal inputs. Treat findings, including existing bot comments, as hypotheses. Keep the source axes when grouping duplicates.
-
-## 3. Challenge and prove
-
-Give each substantive candidate or closely related group to a fresh verifier. Check trivial points directly. Ask:
-
-> Assume the reviewer may be mistaken. What would have to be true for this finding to be a real problem? Establish whether those conditions can occur. Seek evidence both for and against it. Trace actual callers, guards and effects, including other systems where relevant. Compare with the target. Where practical, reproduce it. What remains unknown?
-
-For claims about test effectiveness, identify the mistake the test should catch. Where practical, introduce just that mistake in isolation, check whether the test fails for the expected reason, then restore and rerun. Verify the PR pipeline actually runs the test. Record what ran, what failed and what couldn't be checked.
-
-Classify the actual claim separately from its severity. If a simulation proves only part of a claim, record that limit and assess production reachability separately:
-
-- **Reproduced:** demonstrated experimentally. State what was simulated; injecting an event doesn't prove a real producer sends it.
-- **Established:** a complete, reachable path in the code supports the claim.
-- **Unconfirmed:** a necessary assumption remains unverified. Ask a question, not for a fix.
-- **Dismissed:** contradicted by evidence or outside the agreed scope.
-
-Only request changes for reproduced or established findings attributable to the PR. For a behavioural defect, explain the trigger, actual behaviour, impact and expected outcome. Where practical, supply a minimal regression test that fails for the expected reason on the reviewed head. Try a temporary fix to confirm it goes green, even if you'll share only the test. State exactly what you verified.
+## 3. Test exact suggestions
 
 Verify the exact code the author will receive. Apply inline replacements together to a clean copy of the reviewed head, preserving any existing lines used as insertion anchors. Build and run relevant checks. Distinguish a regression test that intentionally fails on the reviewed head from suggestions that pass together. If you can't verify the code, offer prose instead. Discard only your own experiments.
 
@@ -72,7 +44,7 @@ For a contribution PR, separately show the diff, test results, proposed title, d
 
 ## 5. Publish only approved actions
 
-Re-fetch the head, PR state and affected threads before writing. If the head changed, return to step 1 and renew approval. If a discussion changed, reconcile it and reconfirm affected actions. Stop on a closed PR. Anchor inline comments to the reviewed lines.
+Re-fetch the head, target, PR state and affected threads before writing. If the head or relevant target changed, return to step 1 and renew approval. If a discussion changed, reconcile it and reconfirm affected actions. Stop on a closed PR. Anchor inline comments to the reviewed lines.
 
 Read back each action from the host. Match the author, full text (including code), file and range or parent thread, and any approved status change. Record the returned IDs by finding. After partial success or an ambiguous error, reconcile against the host before retrying only confirmed missing actions. If uncertain, stop and report the discrepancy. Report verified counts, links and outstanding actions.
 

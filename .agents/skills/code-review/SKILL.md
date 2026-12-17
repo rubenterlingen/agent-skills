@@ -1,37 +1,30 @@
 ---
 name: code-review
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+description: Review a branch, PR, work in progress or changes since a fixed point for Standards, Spec and Engineering. Verify findings before reporting.
 ---
 
-Two-axis review of the changes since a fixed point the user supplies:
+## 1. Pin the comparison
 
-- **Standards**: does the code conform to this repo's documented coding standards?
-- **Spec**: does the code faithfully implement the originating issue / spec?
+Resolve the supplied refs to SHAs. For a standalone review ask for the fixed point if missing. Inspect `git diff --merge-base <fixed-point>` plus untracked files (`git ls-files --others --exclude-standard`) and `git log <fixed-point>..HEAD --oneline`.
 
-Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
+For a PR use the pinned target and head, excluding local edits:
 
-The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+- **First review:** full PR (`git diff <target>...<head>`).
+- **Follow-up:** review `git diff <last-reviewed-head> <head>` in full PR context. Reset to full for a missing or invalid baseline, rewritten history, material scope change or relevant target change.
+- Always recheck prior findings against the full current PR, including resolved threads. With a valid baseline and empty delta, skip discovery and take prior and incoming claims to step 5.
 
-## Process
+Stop on unresolved required refs or nothing to review.
 
-### 1. Pin the fixed point
+## 2. Identify the spec source
 
-Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
-
-The diff is `git diff --merge-base <fixed-point>` plus the untracked files (`git ls-files --others --exclude-standard`). List the commits with `git log <fixed-point>..HEAD --oneline`.
-
-Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
-
-### 2. Identify the spec source
-
-Look for the originating spec, in this order:
+Use the supplied spec. Otherwise look for the originating spec in this order:
 
 1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the workflow in the tracker doc.
 2. A path the user passed as an argument.
 3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
-4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
+4. Ask the user. If none exists, label requirement coverage unassessed; still compare behaviour assertions.
 
-### 3. Identify the standards sources
+## 3. Identify the standards sources
 
 Search the repo for every file that documents how code should be written. When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list.
 
@@ -55,35 +48,29 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
 - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
 
-### 4. Spawn both sub-agents in parallel
+## 4. Discover independently
 
-Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
+For a non-empty comparison launch three fresh read-only subagents in parallel. Give each the same comparison, commit list, repo and spec, without prior conclusions. Require a concrete scenario, file/line evidence and impact per finding. Separate facts from assumptions. An empty list is valid.
 
-**Standards sub-agent prompt** should include:
+- **Standards:** supply the sources and full baseline from step 3. Cite each violated rule and source; label smells as judgement calls.
+- **Spec:** cite requirements missing, partial or wrongly implemented and behaviour beyond scope. Compare removed or weakened behaviour assertions with their replacements. Which regressions could now pass?
+- **Engineering:** What must be true for the intended outcome? Challenge the spec itself. Trace actual callers through unchanged code and connected systems. Which guarantees does the change invalidate, and who relies on them? Could all checks pass while the outcome is wrong? Is the solution necessary, sufficient and proportionate?
 
-- Both diff commands and the commit list.
-- The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+## 5. Challenge and prove
 
-**Spec sub-agent prompt** should include:
+Group duplicates, retaining every source axis. Include prior findings and external comments as hypotheses. Check trivial points directly. Give each substantive claim or related group to a fresh verifier:
 
-- Both diff commands and the commit list.
-- The path or fetched contents of the spec.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
+> Assume the reviewer may be mistaken. What conditions make this real? Seek evidence for and against actual reachability. Trace producers, callers, guards and effects across system boundaries. Compare with the base. Reproduce where practical. What remains unknown?
 
-If the spec is missing, skip the Spec sub-agent and note this in the final report.
+Experiment only in disposable copies of the reviewed state. For a defect, try a minimal regression test, confirm the expected failure, then try a fix and rerun. For test effectiveness, introduce just the mistake the test should catch, observe whether it fails for that reason, restore and rerun. Check whether CI runs it. Record results and limits; discard only your experiments.
 
-### 5. Aggregate
+## 6. Report by impact
 
-Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
+Classify evidence separately from severity and scope:
 
-End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
+- **Reproduced:** demonstrated experimentally. State precisely what was simulated; injecting an event doesn't establish a real producer.
+- **Established:** evidence proves the claim, including a reachable path for behaviour.
+- **Unconfirmed:** name the missing premise and ask a question.
+- **Dismissed:** cite contrary evidence.
 
-## Why two axes
-
-A change can pass one axis and fail the other:
-
-- Code that follows every standard but implements the wrong thing → **Standards pass, Spec fail.**
-- Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
-
-Reporting them separately stops one axis from masking the other.
+Consolidate by impact, preserving axes. Give trigger, actual and expected behaviour, location and evidence. Request changes only for reproduced or established problems attributable to the change and in scope. Distinguish out-of-scope risks from dismissals. Include significant dismissals, limits, prior finding dispositions and the reviewed baseline and head. Name any incomplete axis; a partial review isn't a pass.

@@ -12,7 +12,7 @@ Read the workspace's `AGENTS.md` first, and the `AGENTS.md` and skills of every 
 
 ## 1. Take the ticket
 
-Fetch the ticket. Its plan is your spec, and its Decisions are settled. Move the ticket to the workspace's in-progress state.
+Fetch the ticket. Its plan is your spec. Move the ticket to the workspace's in-progress state.
 
 ## 2. Build
 
@@ -20,26 +20,28 @@ Work in a worktree per the workspace rules, on the ticket's branch. Planning may
 
 Follow `implement` for the work itself; step 3 replaces its final full-suite run and step 4 its review. The seams under the ticket's **Tested at** are the pre-agreed seams; you may add a lower seam for a hard edge case, and list it in the report. A decision inside the plan's intent is yours: make it and keep it for the report. A decision only the user can make (a contract, stored data, the ticket's scope, dropping or replacing a seam the ticket names) goes to the report as an open question, or, run in a chat, to the user directly; build what doesn't depend on it, and stop when nothing is left.
 
+Exercise the operation that actually enforces the behaviour through a real caller. If the agreed checks bypass it, add a check there or flag the gap. If evidence contradicts a settled decision, surface the conflict and its consequences for the user before proceeding on that premise.
+
 Push and open the PR as a **draft** as soon as you have a commit, so progress is visible and linked to the ticket. Leave the draft's CI alone: CI and the review bots run once the PR is published, and your local checks stand in for them until then.
 
-Done when every acceptance criterion and every builder check under Verification passes, or all that's left waits on an open question.
+Proceed when every acceptance criterion and builder check passes; report blocking questions otherwise.
 
 ## 3. Check
 
-Run the checks the repo prescribes before a PR (its ship or PR skill, or its `AGENTS.md`); only where it prescribes none, its full build and test suite. A dependent project outside the change is CI's to run. Done when every check passes on the head.
+Run the repo's prescribed pre-PR checks or, if none, its full build and test suite. Preserve diagnostics even on success. Compare warnings with the same checks on the base; treat new warnings as findings and flag an unavailable baseline. Done when every check passes on the committed head.
 
 ## 4. Review
 
-A published PR is **finished**: the review bots that run on publish find nothing your local checks could have found.
+Write the PR description with `pr` and link the ticket. Apply this gate before publishing:
 
-1. Write the PR description with the `pr` skill, and link the ticket.
-2. Run `code-review` over the whole PR: the fixed point is the PR's target branch, and the spec is the ticket plus the PR description and commit messages.
-3. Fix every hard finding (a breached standard, a mismatch with the spec, the description included), rerun step 3's checks, commit and push. When a fix changes what the description says, update the description in the same round.
-4. Repeat from step 2 until a round has no hard findings, three rounds at most. Judgement calls left after the last round go into the report.
+1. Reconcile approved behaviour deviations with the ticket and PR description. Flag affected dependencies and rollout order. Escalate missing approval or blocked updates.
+2. Run [code-review](../code-review/SKILL.md) on the tested commit with target SHA, ticket, PR description, commit messages, diagnostics and any prior review (both SHAs and findings). Use this sibling explicitly; stop on a mandatory conflicting repo copy. Record the reviewed SHAs and dispositions.
+3. Close each substantive finding only with a verified fix, evidence disproving it or explicit user acceptance or deferral. Escalate unresolved claims. For fixes, commit, repeat §3's checks, push only if still a draft and repeat the gate with updated claims.
+4. Pass only on a tested, fully reviewed SHA with a valid baseline and all substantive findings accounted for. If a third round falls short, stop and escalate instead of making another fix.
 
 ## 5. Publish
 
-Publish the PR and move the ticket to the workspace's in-review state. Your work ends here: from publish on, the PR's CI, bots and comments belong to `pr-sweep`. Report without waiting for them.
+Confirm the remote draft still matches the passing SHA and target comparison. If not, leave it in draft and reassess. Otherwise publish and move the ticket to the workspace's in-review state. From publish on, CI, bots and comments belong to `pr-sweep`. Report without waiting for them.
 
 ## Rules
 
