@@ -4,10 +4,14 @@ description: Show the questions in this conversation still waiting for your answ
 disable-model-invocation: true
 ---
 
-Reconstruct the list from this conversation each time the user invokes `/open-questions`. Include earlier turns from this chat's transcript if available after a summary. If history is incomplete, say which part you could check.
+Give a one-time, read-only recap of this conversation. After a summary, recover earlier turns from this chat's transcript when available. If history is incomplete, state which part you checked.
 
-Find questions addressed to the user and reconcile each with later replies and decisions. Match shorthand answers like “yes” and “2” to the round they answered. Merge repeats, drop answered or superseded questions and keep only the unresolved part of partial answers. A change of topic alone leaves a question open.
+Account for every request already made of the user, including approvals and choices phrased as statements. Merge repeats. Match shorthand replies like “yes” or “2” to their original round and check later instructions for implicit answers. Classify each part:
 
-Present the remaining questions together in one final response, with enough context to answer without scrolling. Use the **question format only** from [grilling](../grilling/SKILL.md), numbering from Q1. Preserve the choices and latest applicable recommendation. For a missing fact only the user can supply, use the arrow to specify what's needed rather than guessing an answer.
+- **Settled:** clearly answered, superseded or obsolete. Omit it.
+- **Deferred:** explicitly postponed and still relevant. List it briefly under **Deferred** after open questions, with any agreed trigger for revisiting it.
+- **Open:** unanswered or ambiguous. A topic change alone leaves it open. Ask only for the unresolved part, naming any ambiguity.
 
-If none remain, say “No open questions.” Stop there. This is a one-time recap: no new interview, saved list or automatic reminders.
+Present all open questions together in one final response using the **question format only** from [grilling](../grilling/SKILL.md), starting at Q1. Give enough context to answer without scrolling. Preserve the original choices. Use the arrow for the latest recommendation actually made in the conversation, or, if none applies, the specific input needed.
+
+If nothing is open, say “No open questions.” Include **Deferred** only when it has entries.
