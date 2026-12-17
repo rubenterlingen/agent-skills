@@ -40,7 +40,7 @@ Start every reply with the marker.
 
 Work in the PR's worktree, per the workspace rules; create it on a local branch tracking the PR's branch if it's missing. Read the repo's `AGENTS.md` and skills before changing code. Pull first; when the branch has moved on in a way you can't reconcile, skip the thread and report it.
 
-For every **change**, CI fixes included, exercise the enforcing operation and escalate contradictory evidence as in [build §2](../build/SKILL.md). Commit locally and apply its checks and review gate (§§3–4), including ticket and PR reconciliation for approved behaviour changes. Use the last verified review record if available. For a published PR keep all rounds local: on escalation leave the branch on the host untouched and ask in the thread. Otherwise confirm the remote hasn't moved, push only the tested and reviewed SHA and verify it on the host. Reply with the change and hash and mark only verified fixes fixed.
+For every **change**, CI fixes included, exercise the enforcing operation and escalate contradictory evidence as in [build §2](../build/SKILL.md). Commit locally and apply its checks and review gate (§§3–4), including ticket and PR reconciliation for approved behaviour changes. Supply review history, including partial attempts. Keep all rounds local: on escalation leave the remote branch untouched and ask in the thread. Before pushing, refresh target and remote source; on movement reassess within the same round limit. Push only the passing candidate and verify it on the host. Reply with the change and hash and mark only verified fixes fixed.
 
 ### The user's comment
 

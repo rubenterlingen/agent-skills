@@ -32,16 +32,16 @@ Run the repo's prescribed pre-PR checks or, if none, its full build and test sui
 
 ## 4. Review
 
-Write the PR description with `pr` and link the ticket. Apply this gate before publishing:
+Write the PR description with `pr` and link the ticket. Count every review attempt, including interrupted runs and resets. If a fix or another review is needed after round three, stop and escalate. Apply this gate before publishing:
 
 1. Reconcile approved behaviour deviations with the ticket and PR description. Flag affected dependencies and rollout order. Escalate missing approval or blocked updates.
-2. Run [code-review](../code-review/SKILL.md) on the tested commit with target SHA, ticket, PR description, commit messages, diagnostics and any prior review (both SHAs and findings). Use this sibling explicitly; stop on a mandatory conflicting repo copy. Record the reviewed SHAs and dispositions.
+2. Run [code-review](../code-review/SKILL.md) on the tested commit with target SHA, ticket, PR description, commit messages, diagnostics and prior review records. Use this sibling explicitly; stop on a mandatory conflicting repo copy. Save each §6 record with the round number and dispositions for follow-ups.
 3. Close each substantive finding only with a verified fix, evidence disproving it or explicit user acceptance or deferral. Escalate unresolved claims. For fixes, commit, repeat §3's checks, push only if still a draft and repeat the gate with updated claims.
-4. Pass only on a tested, fully reviewed SHA with a valid baseline and all substantive findings accounted for. If a third round falls short, stop and escalate instead of making another fix.
+4. Require a complete review of the tested candidate, resolved integration and all substantive findings accounted for.
 
 ## 5. Publish
 
-Confirm the remote draft still matches the passing SHA and target comparison. If not, leave it in draft and reassess. Otherwise publish and move the ticket to the workspace's in-review state. From publish on, CI, bots and comments belong to `pr-sweep`. Report without waiting for them.
+Refresh both remote refs immediately before publishing. If either differs from the passing record, leave the PR in draft and return to §4 within the same round limit. Otherwise publish and move the ticket to the workspace's in-review state. From publish on, CI, bots and comments belong to `pr-sweep`. Report without waiting for them.
 
 ## Rules
 
@@ -59,7 +59,7 @@ Confirm the remote draft still matches the passing SHA and target comparison. If
 
 - **PRs:** link and head commit of each.
 - **Tests:** what ran locally and the result.
-- **Review rounds:** how many, and what each fixed.
+- **Review rounds:** each review record and what it fixed.
 - **Decisions:** each one you made, with its reason.
 - **Open questions:** multiple choice, recommended option first.
 - **Friction:** workarounds, retries, steps that failed.

@@ -7,13 +7,13 @@ description: Review a branch, PR, work in progress or changes since a fixed poin
 
 Resolve the supplied refs to SHAs. For a standalone review ask for the fixed point if missing. Inspect `git diff --merge-base <fixed-point>` plus untracked files (`git ls-files --others --exclude-standard`) and `git log <fixed-point>..HEAD --oneline`.
 
-For a PR use the pinned target and head, excluding local edits:
+For a PR pin exact target and candidate head SHAs, excluding local edits. For an unpublished candidate also pin the remote source tip separately.
 
-- **First review:** full PR (`git diff <target>...<head>`).
-- **Follow-up:** review `git diff <last-reviewed-head> <head>` in full PR context. Reset to full for a missing or invalid baseline, rewritten history, material scope change or relevant target change.
-- Always recheck prior findings against the full current PR, including resolved threads. With a valid baseline and empty delta, skip discovery and take prior and incoming claims to step 5.
+- **Baseline:** use only a complete record (§6) for this PR. Missing or incomplete metadata, interrupted coverage, rewritten history or material scope change requires full discovery, even at the same head.
+- **Target:** `git diff <target>...<head>` shows only the PR side. Inspect `git diff <previous-target> <target>` separately, starting at the current merge-base without a usable baseline. Check divergence since that base against new dependencies too. Give reviewers relevant target changes; reset to full if they affect the PR. Where compatibility is uncertain, build and test the prospective merge of the pinned commits in isolation. A clean textual merge alone proves no compatibility. Unresolved integration blocks a pass.
+- **Discovery:** review the full PR on first review or reset; otherwise review `git diff <last-complete-head> <head>` in full PR context. Only a valid, unaffected baseline with empty delta can carry all three axes forward without discovery. Always take prior and incoming claims, even resolved threads, to §5 against the full current PR.
 
-Stop on unresolved required refs or nothing to review.
+Stop on unresolved required refs. An empty standalone comparison needs no review.
 
 ## 2. Identify the spec source
 
@@ -50,7 +50,7 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 ## 4. Discover independently
 
-For a non-empty comparison launch three fresh read-only subagents in parallel. Give each the same comparison, commit list, repo and spec, without prior conclusions. Require a concrete scenario, file/line evidence and impact per finding. Separate facts from assumptions. An empty list is valid.
+For discovery launch three fresh read-only subagents in parallel. Give each the same comparison, commit list, repo and spec, without prior conclusions. Require a concrete scenario, file/line evidence and impact per finding. Separate facts from assumptions. An empty list is valid.
 
 - **Standards:** supply the sources and full baseline from step 3. Cite each violated rule and source; label smells as judgement calls.
 - **Spec:** cite requirements missing, partial or wrongly implemented and behaviour beyond scope. Compare removed or weakened behaviour assertions with their replacements. Which regressions could now pass?
@@ -73,4 +73,8 @@ Classify evidence separately from severity and scope:
 - **Unconfirmed:** name the missing premise and ask a question.
 - **Dismissed:** cite contrary evidence.
 
-Consolidate by impact, preserving axes. Give trigger, actual and expected behaviour, location and evidence. Request changes only for reproduced or established problems attributable to the change and in scope. Distinguish out-of-scope risks from dismissals. Include significant dismissals, limits, prior finding dispositions and the reviewed baseline and head. Name any incomplete axis; a partial review isn't a pass.
+Consolidate by impact, preserving axes. Give trigger, actual and expected behaviour, location and evidence. Request changes only for reproduced or established problems attributable to the change and in scope. Distinguish out-of-scope risks from dismissals. Include significant dismissals, limits and prior finding dispositions.
+
+**Review record:** return the exact target/head pair, completed axes (note any carried forward and their source), verification completeness including integration, and separately the outcome and findings. Only all three axes plus completed verification make a baseline. A complete review with findings can anchor a follow-up; completion means neither a pass nor approval. Append partial attempts without advancing the last complete baseline.
+
+Before relying on a review, refresh the pinned refs and check the candidate SHA. On movement, return to §1 within the caller's round limit. Unverified refs or incomplete coverage cannot pass.

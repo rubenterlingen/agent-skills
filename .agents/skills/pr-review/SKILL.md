@@ -16,7 +16,7 @@ Use a clean, detached review worktree at the head. Read the local review record 
 
 ## 2. Delegate the review
 
-Run [code-review](../code-review/SKILL.md) once per review, including follow-ups without new commits. Use this sibling explicitly; if repo instructions require an older two-axis copy, surface the conflict and stop. Supply pinned refs, last reviewed target and head, record, discussions, checks and the linked requirements plus explicit PR claims as spec.
+Run [code-review](../code-review/SKILL.md) once per review, including follow-ups without new commits. Use this sibling explicitly; if repo instructions require an older two-axis copy, surface the conflict and stop. Supply pinned refs, review history, discussions, checks and the linked requirements plus explicit PR claims as spec. Save its §6 record even for a partial run; if incomplete, report the gaps and stop.
 
 Match its report to every prior finding: fixed, partially fixed, still present, intentionally unchanged or previously mistaken. Identify new findings separately.
 
@@ -44,7 +44,7 @@ For a contribution PR, separately show the diff, test results, proposed title, d
 
 ## 5. Publish only approved actions
 
-Re-fetch the head, target, PR state and affected threads before writing. If the head or relevant target changed, return to step 1 and renew approval. If a discussion changed, reconcile it and reconfirm affected actions. Stop on a closed PR. Anchor inline comments to the reviewed lines.
+Re-fetch the head, target, PR state and affected threads before writing. If either SHA changed, return to step 1 and renew approval. If a discussion changed, reconcile it and reconfirm affected actions. Stop on a closed PR. Anchor inline comments to the reviewed lines.
 
 Read back each action from the host. Match the author, full text (including code), file and range or parent thread, and any approved status change. Record the returned IDs by finding. After partial success or an ambiguous error, reconcile against the host before retrying only confirmed missing actions. If uncertain, stop and report the discrepancy. Report verified counts, links and outstanding actions.
 
@@ -52,4 +52,4 @@ Read back each action from the host. Match the author, full text (including code
 
 At the end of verification and after decisions or posting, update `_reviews/<repo>-<pr>.md` in the workspace's private, ignored storage outside the reviewed checkout. If unavailable, use private agent storage or report that no record was saved. Qualify colliding names with host and owner.
 
-Record the canonical PR URL, date, target and reviewed head SHAs, concise findings with evidence and thread IDs, significant dismissals and reasons, experiments and results, user decisions and pending actions. Keep prior revisions distinguishable. The host owns discussion text and live status. Never carry posting approval over to a new revision.
+Keep each `code-review` record with the canonical PR URL, date, evidence and thread IDs, significant dismissals and reasons, experiments and results, user decisions and pending actions. Keep attempts distinguishable even at the same head. The host owns discussion text and live status. Never carry posting approval over to a new revision.
