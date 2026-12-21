@@ -163,6 +163,16 @@
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-12-07T08:55:30.248Z"
     },
+    "likec4-dsl": {
+      "installedAt": "2026-12-21T08:13:14.606Z",
+      "skillFolderHash": "",
+      "source": "likec4.dev",
+      "sourceBaseUrl": "https://likec4.dev/",
+      "sourceType": "well-known",
+      "sourceUrl": "https://likec4.dev/.well-known/agent-skills/likec4-dsl.tar.gz",
+      "updatedAt": "2026-12-21T08:13:14.606Z",
+      "wellKnownDigest": "sha256:2f1cd6e2cec76f077b45712242d1cf0b91200849f3bc020959c8675769f96c54"
+    },
     "pr": {
       "installedAt": "2026-10-19T11:42:08.969Z",
       "pluginName": "mattpocock-skills",
