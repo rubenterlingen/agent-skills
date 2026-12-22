@@ -41,7 +41,8 @@ member changes inside the card, without a second background or status border.
 
 The `classes-` prefix enables [class cards](assets/customization.tsx).
 For new class layouts prefer a top-down tree with the main call chain centered.
-Set `routing ortho` on the class view for right-angle connectors. Use solid
+Set `routing spline` on class views so the shared renderer can draw straight
+segments between card boundaries, including diagonals. Stock LikeC4 may curve them. Use solid
 lines for calls, e.g. `relationship calls { line solid }` and `a -[calls]-> b`.
 Match the same kind in diff removals. Keep these defaults local to class
 diagrams; preserve distinct notation for other relationship semantics.

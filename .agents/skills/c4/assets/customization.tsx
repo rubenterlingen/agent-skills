@@ -196,7 +196,6 @@ function fitCards(view: LikeC4DiagramProps['view'], heights: Map<string, number>
     gaps.set(bottom, Math.max(gaps.get(bottom) ?? 0, extra))
     growth.set(node.id, extra)
   }
-  if (!gaps.size) return view
   const shift = (y: number) => {
     let offset = 0
     for (const [bottom, extra] of gaps) if (y >= bottom) offset += extra
@@ -208,21 +207,34 @@ function fitCards(view: LikeC4DiagramProps['view'], heights: Map<string, number>
     height: node.height + (growth.get(node.id) ?? 0),
     labelBBox: node.labelBBox && moveBox(node.labelBBox),
   }))
-  const byId = new Map(view.nodes.map(node => [node.id, node]))
-  const edges = view.edges.map(edge => ({
-    ...edge,
-    labelBBox: edge.labelBBox && moveBox(edge.labelBBox),
-    points: edge.points.map(([x, y], index) => {
-      const end = index === 0 ? edge.source : index === edge.points.length - 1 ? edge.target : null
-      const node = end && byId.get(end)
-      // Keep endpoints attached even when a neighbor in the same row grew taller.
-      if (node) {
-        const fraction = Math.max(0, Math.min(1, (y - node.y) / node.height))
-        return [x, y + shift(node.y) + fraction * (growth.get(node.id) ?? 0)] as [number, number]
-      }
-      return [x, y + shift(y)] as [number, number]
-    }),
-  }))
+  const byId = new Map(nodes.map(node => [node.id, node]))
+  const edges = view.edges.map(edge => {
+    const from = byId.get(edge.source)
+    const to = byId.get(edge.target)
+    if (!from || !to || from === to) return edge
+    const x = from.x + from.width / 2
+    const y = from.y + from.height / 2
+    const dx = to.x + to.width / 2 - x
+    const dy = to.y + to.height / 2 - y
+    const length = Math.hypot(dx, dy)
+    if (!length) return edge
+    // Clip the center line to the resized cards, leaving room for the arrowhead.
+    const boundary = (node: typeof from) =>
+      0.5 / Math.max(Math.abs(dx) / node.width, Math.abs(dy) / node.height)
+    const start = boundary(from)
+    const end = 1 - boundary(to) - 10 / length
+    if (end <= start) return edge
+    const point = (t: number): [number, number] => [x + dx * t, y + dy * t]
+    const [cx, cy] = point((start + end) / 2)
+    const label = edge.labelBBox
+    return {
+      ...edge,
+      controlPoints: null,
+      // LikeC4 consumes cubic paths. Collinear controls yield a straight segment.
+      points: [0, 1 / 3, 2 / 3, 1].map(t => point(start + (end - start) * t)),
+      labelBBox: label && { ...label, x: cx - label.width / 2, y: cy - label.height / 2 },
+    }
+  })
   const bounds = { ...view.bounds, height: view.bounds.height + shift(Infinity) }
   return { ...view, nodes, edges, bounds } as typeof view
 }
