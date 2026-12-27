@@ -164,14 +164,14 @@
       "updatedAt": "2026-12-07T08:55:30.248Z"
     },
     "likec4-dsl": {
+      "commit": "140b8b689466016f7159e6219c511fdcf734db5b",
       "installedAt": "2026-12-21T08:13:14.606Z",
-      "skillFolderHash": "",
-      "source": "likec4.dev",
-      "sourceBaseUrl": "https://likec4.dev/",
-      "sourceType": "well-known",
-      "sourceUrl": "https://likec4.dev/.well-known/agent-skills/likec4-dsl.tar.gz",
-      "updatedAt": "2026-12-21T08:13:14.606Z",
-      "wellKnownDigest": "sha256:2f1cd6e2cec76f077b45712242d1cf0b91200849f3bc020959c8675769f96c54"
+      "skillFolderHash": "4c1d6dd4a873f7f1647a3934b2df8255fdc03c80b9d4386bee14361baec6f032",
+      "skillPath": "skills/likec4-dsl/SKILL.md",
+      "source": "likec4/likec4",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/likec4/likec4.git",
+      "updatedAt": "2026-12-27T11:13:07.410Z"
     },
     "pr": {
       "installedAt": "2026-10-19T11:42:08.969Z",
