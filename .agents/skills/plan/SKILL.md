@@ -42,10 +42,11 @@ Each time a glossary term or an ADR resolves, commit it on the ticket's branch a
 
 ## 5. Write the plan
 
-Write the plan with `writing-for-agents`, for the agent that will build it: the tracker's ticket shape, plus two sections:
+Write the plan with `writing-for-agents`, for the agent that will build it: the tracker's ticket shape, plus three sections:
 
 - **Decisions:** each decision with its reason.
-- **Verification:** first **Tested at**, the agreed seams by entry point, each with what it catches and misses; then the check that proves the goal; then every check with who runs it, the builder before publishing or the user on a real environment. Make each check an automated test wherever a test can prove it; a check by hand covers only what no test in reach can (real data, a real backend), and says why.
+- **Out of scope:** what the grilling ruled out or deferred that a builder could take for part of the ticket, each with its reason.
+- **Verification:** first **Tested at**, the agreed seams by entry point, each with what it catches and misses and the closest existing test to model the new one on, or "none"; then the check that proves the goal; then every check with who runs it, the builder before publishing or the user on a real environment. Make each check an automated test wherever a test can prove it; a check by hand covers only what no test in reach can (real data, a real backend), and says why.
 
 Write any agent file the plan produces (a skill, an `AGENTS.md`, a subagent definition) with `writing-for-agents` too. The ticket holds what any builder needs; agent-only details (worktree paths, skills to read) go in the builder's brief, written by whoever delegates the build.
 
