@@ -26,25 +26,31 @@ Gather facts through read-only explorer subagents, each briefed with one questio
 
 When the ticket moves data between systems, trace it end to end, starting from the workspace's system model: who publishes it, over which channel, how it's serialized, and which consumer reads which field.
 
+Check facts the ticket takes from outside the workspace (a third-party API's limits, a library's behaviour) against primary sources: official docs, source code or specs.
+
 Search the git host's open PRs and remote branches for the code and endpoints the ticket touches: another team's work can change the scope and the merge order.
 
-Done when every cross-system flow is traced from publisher to the field its consumer reads, and every overlapping PR or branch is listed for the first round.
+Done when every cross-system flow is traced from publisher to the field its consumer reads, every outside fact has its primary source, and every overlapping PR or branch is listed for the first round.
 
 ## 4. Grill
 
-Run `grill-with-docs`, loading only the docs the workspace names for planning, plus the ADRs that touch the planned area. Open with the overlaps from step 3, and ask the user only what the code can't answer.
+Call the Skill tool twice, for `grilling` and `domain-modeling`, loading only the docs the workspace names for planning, plus the ADRs that touch the planned area. Open with the overlaps from step 3, and ask the user only what the code can't answer.
 
-Agree the test seams in the grilling, by `to-spec`'s step 2: existing seams first, the highest seam possible, as few as possible (ideally one). Propose each with one line on what it catches and what it misses, as `tdd` asks. Name each by its concrete entry point: a test that wires its own dependencies below the real startup misses a registration the startup lacks.
+When the ticket adds a module, changes an interface, or no existing test seam fits, call the Skill tool with `codebase-design` before proposing the interface or seam. Agree the interface with the user: what callers must know, leaving the internals to the builder.
+
+When a question needs something to look at or try, such as a UI or a state model, offer a `prototype` and wait for the user's yes. Its outcome goes under **Decisions**, since planning has no real code to fold it into.
+
+Agree the test seams in the grilling: existing seams first, the highest seam possible, as few as possible (ideally one). Propose each with one line on what it catches and what it misses, as `tdd` asks. Name each by its concrete entry point: a test that wires its own dependencies below the real startup misses a registration the startup lacks.
 
 Size the ticket as the answers land: one builder should finish it in a single fresh context window. When it's bigger, stop and show the user why, with the slices you'd cut. If they agree to split, ask them to run `to-tickets` in this chat, where the grilling is still in context, with this ticket as the source. Planning this ticket ends there: report its branch and any glossary or ADR commits on it, which the first slice should carry. If they keep it whole, record that under **Decisions** and carry on.
 
-Each time a glossary term or an ADR resolves, commit it on the ticket's branch and push. Done when the grilling frontier is empty, the user has agreed the seams, and confirms you share an understanding.
+Each time a glossary term or an ADR resolves, commit it on the ticket's branch and push. Done when the grilling frontier is empty, the user has agreed the seams and any interface, and confirms you share an understanding.
 
 ## 5. Write the plan
 
 Write the plan with `writing-for-agents`, for the agent that will build it: the tracker's ticket shape, plus three sections:
 
-- **Decisions:** each decision with its reason.
+- **Decisions:** each decision with its reason, including any agreed interface (inputs, results, errors, ordering). Add a short snippet where it is more exact than prose.
 - **Out of scope:** what the grilling ruled out or deferred that a builder could take for part of the ticket, each with its reason.
 - **Verification:** first **Tested at**, the agreed seams by entry point, each with what it catches and misses and the closest existing test to model the new one on, or "none"; then the check that proves the goal; then every check with who runs it, the builder before publishing or the user on a real environment. Make each check an automated test wherever a test can prove it; a check by hand covers only what no test in reach can (real data, a real backend), and says why.
 
