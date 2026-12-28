@@ -224,15 +224,6 @@
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-12-28T10:34:29.007Z"
     },
-    "setup-pre-commit": {
-      "installedAt": "2026-06-23T08:57:36.265Z",
-      "skillFolderHash": "5b63f9f665bacc9be04cae51982e9ef1469d6699",
-      "skillPath": "skills/misc/setup-pre-commit/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-10-26T10:14:26.785Z"
-    },
     "show-me": {
       "installedAt": "2026-10-26T10:15:14.424Z",
       "skillFolderHash": "362200ac2fb3c17b765049444e88de73767e6d08",
