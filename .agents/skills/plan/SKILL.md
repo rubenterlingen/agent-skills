@@ -36,14 +36,17 @@ Run `grill-with-docs`, loading only the docs the workspace names for planning, p
 
 Agree the test seams in the grilling, by `to-spec`'s step 2: existing seams first, the highest seam possible, as few as possible (ideally one). Propose each with one line on what it catches and what it misses, as `tdd` asks. Name each by its concrete entry point: a test that wires its own dependencies below the real startup misses a registration the startup lacks.
 
+Size the ticket as the answers land: one builder should finish it in a single fresh context window. When it's bigger, stop and show the user why, with the slices you'd cut. If they agree to split, ask them to run `to-tickets` in this chat, where the grilling is still in context, with this ticket as the source. Planning this ticket ends there: report its branch and any glossary or ADR commits on it, which the first slice should carry. If they keep it whole, record that under **Decisions** and carry on.
+
 Each time a glossary term or an ADR resolves, commit it on the ticket's branch and push. Done when the grilling frontier is empty, the user has agreed the seams, and confirms you share an understanding.
 
 ## 5. Write the plan
 
-Write the plan with `writing-for-agents`, for the agent that will build it: the tracker's ticket shape, plus two sections:
+Write the plan with `writing-for-agents`, for the agent that will build it: the tracker's ticket shape, plus three sections:
 
 - **Decisions:** each decision with its reason.
-- **Verification:** first **Tested at**, the agreed seams by entry point, each with what it catches and misses; then the check that proves the goal; then every check with who runs it, the builder before publishing or the user on a real environment. Make each check an automated test wherever a test can prove it; a check by hand covers only what no test in reach can (real data, a real backend), and says why.
+- **Out of scope:** what the grilling ruled out or deferred that a builder could take for part of the ticket, each with its reason.
+- **Verification:** first **Tested at**, the agreed seams by entry point, each with what it catches and misses and the closest existing test to model the new one on, or "none"; then the check that proves the goal; then every check with who runs it, the builder before publishing or the user on a real environment. Make each check an automated test wherever a test can prove it; a check by hand covers only what no test in reach can (real data, a real backend), and says why.
 
 Write any agent file the plan produces (a skill, an `AGENTS.md`, a subagent definition) with `writing-for-agents` too. The ticket holds what any builder needs; agent-only details (worktree paths, skills to read) go in the builder's brief, written by whoever delegates the build.
 
