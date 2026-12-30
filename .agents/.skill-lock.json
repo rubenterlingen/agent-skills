@@ -132,6 +132,17 @@
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-12-07T08:55:30.395Z"
     },
+    "humanizer": {
+      "commit": "4440bf266fc1958ed52729e830c0c9139f6dbfc3",
+      "installedAt": "2026-12-30T21:57:31.058Z",
+      "ref": "main",
+      "skillFolderHash": "d4003af9d5a4b0533e511ccec7153832ac0e54a347264b00665a8d0436004f8e",
+      "skillPath": "skills/humanizer/SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/blader/humanizer.git",
+      "updatedAt": "2026-12-30T21:57:31.058Z"
+    },
     "implement": {
       "commit": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
       "installedAt": "2026-06-23T08:57:36.260Z",
