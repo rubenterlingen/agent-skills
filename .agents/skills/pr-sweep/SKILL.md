@@ -19,10 +19,10 @@ List every open PR the user created, in the repos the workspace names, fresh on 
 For each PR, read its latest CI run and its gates afresh on every sweep, whatever the briefing says; a push starts CI by itself. A PR is **green** only when every check passed: a failed check that doesn't block, or an expired build, leaves it not green, reported with the reason it doesn't block. Triage a failure as you would a bot's comment (step 4):
 
 - **The build agent's** (the workspace names the known ones): re-queue the run once.
-- **The change's:** a **change** (step 4).
+- **The PR's own:** a **change** for step 5.
 - **A gate that posts its findings as threads:** handle those threads.
 
-Done when every PR is green, or each failure is re-queued, fixed, or left to its threads.
+Done when every PR is green, or each failure is re-queued, a change for step 5, or left to its threads.
 
 ## 3. Find the threads
 
@@ -40,32 +40,38 @@ Start every reply with the marker.
 
 Work in the PR's worktree, per the workspace rules; create it on a local branch tracking the PR's branch if it's missing. Read the repo's `AGENTS.md` and skills before changing code. Pull first; when the branch has moved on in a way you can't reconcile, skip the thread and report it.
 
-Settle every thread of a PR first, then make its **changes** together, CI fixes included:
+A thread that needs code or docs changed gets a **change**, which step 5 makes. Settle every thread of a PR before that.
+
+### The user's comment
+
+- **Clear:** a change, or reply with the answer and leave the thread open for the user to close.
+- **Unclear:** grill the user in the thread. Find every fact yourself first (code, git history, the ticket), then post one reply holding one round in the `grilling` format, and set the thread to waiting. When the user answers in the thread, the next sweep continues: another round while questions remain, then the change, without waiting for a further go.
+- **Domain docs:** when an answer settles a term or a decision, record it on the same branch with `domain-modeling`.
+
+### A colleague's comment
+
+Answer a colleague only on the user's word. Post a reply addressed to the user, holding a grilling round on how to handle the comment with your recommended handling first, and set the thread to waiting. When the user answers in the thread, do what they decided: a reply to the colleague, a change, or both.
+
+### A bot's comment
+
+Triage it yourself:
+
+- **Right, with one clear solution:** a change. It's also a **miss**, which the local reviews should have caught: list it in the report for `compound`.
+- **Disproved or explicitly accepted or deferred by the user:** cite the evidence or decision and set the thread to won't-fix. A standards exception also needs the overriding ticket decision and evidence that nothing depends on what the standard protects. Escalate missing evidence or disputed scope to the user.
+- **Needs the user's decision** (a contract, stored data, the ticket's scope, several good solutions): grill the user in the thread, as for an unclear comment.
+
+Done when every thread step 3 found has its change settled, or is answered, grilled, set to won't-fix, or skipped with its reason.
+
+## 5. Make the changes
+
+Make all settled changes of a PR together, CI fixes included:
 
 1. Call the Skill tool with `implement` once, with the settled changes as its spec. Its `code-review` covers only these changes: the fixed point is the PR's head before them. The rules under *Implement* in [build](../build/SKILL.md) hold here too; where they stop the work or need the user, ask in the thread and leave the remote branch untouched.
 2. Run the checks under *Check* in [build](../build/SKILL.md), and reconcile an approved change of behaviour with the ticket and the PR description.
 3. Fetch the PR's branch again. If it moved, reconcile and repeat the checks. Push, and verify the head on the host.
 4. Reply in each thread with the change and its hash, and mark only verified fixes fixed.
 
-### The user's comment
-
-- **Clear:** make the change, or reply with the answer and leave the thread open for the user to close.
-- **Unclear:** grill the user in the thread. Find every fact yourself first (code, git history, the ticket), then post one reply holding one round in the `grilling` format, and set the thread to waiting. When the user answers in the thread, the next sweep continues: another round while questions remain, then the change, without waiting for a further go.
-- **Domain docs:** when an answer settles a term or a decision, record it on the same branch with `domain-modeling`.
-
-### A colleague's comment
-
-Answer a colleague only on the user's word. Post a reply addressed to the user, holding a grilling round on how to handle the comment with your recommended handling first, and set the thread to waiting. When the user answers in the thread, do what they decided: reply to the colleague, make the change, or both.
-
-### A bot's comment
-
-Triage it yourself:
-
-- **Right, with one clear solution:** make the change. It's a **miss**: the local reviews should have caught it before publishing. List it in the report, where `compound` picks it up.
-- **Disproved or explicitly accepted or deferred by the user:** cite the evidence or decision and set the thread to won't-fix. A standards exception also needs the overriding ticket decision and evidence that nothing depends on what the standard protects. Escalate missing evidence or disputed scope to the user.
-- **Needs the user's decision** (a contract, stored data, the ticket's scope, several good solutions): grill the user in the thread, as for an unclear comment.
-
-Done when every thread step 3 found is changed, answered, grilled, set to won't-fix, or skipped with its reason.
+Done when every settled change is pushed and answered, or its thread says what stops it.
 
 ## Rules
 

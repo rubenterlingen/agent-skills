@@ -18,7 +18,7 @@ Fetch the ticket. Its plan is your spec. Move the ticket to the workspace's in-p
 
 Work in a worktree per the workspace rules, on the ticket's branch. Planning may already have pushed glossary and ADR commits, and a C4 proposal, to it; continue on top of them.
 
-Call the Skill tool with `implement` for this ticket. It runs once: it builds, tests, reviews its own work and fixes what that review finds. While it runs, and for every later fix:
+Call the Skill tool with `implement` for this ticket, once. While it runs, and for every later fix:
 
 - **Seams:** the seams under the ticket's **Tested at** are the pre-agreed ones. You may add a lower seam for a hard edge case; list it in the report.
 - **Real caller:** exercise the operation that actually enforces the behaviour through a real caller. If the agreed checks bypass it, add a check there or flag the gap.
@@ -30,16 +30,18 @@ Done when every acceptance criterion and every builder check under **Verificatio
 
 ## 3. Open the draft
 
-Reconcile each deviation from the plan with the ticket, and flag affected dependencies and rollout order. Then push, write the PR description with `pr`, link the ticket and open the PR as a **draft**. Leave the draft's CI alone: CI and the review bots run once the PR is published, and your local checks stand in for them until then.
+Reconcile each deviation from the plan with the ticket, and flag affected dependencies and rollout order. Then push, write the PR description with `pr`, link the ticket and open the PR as a **draft**. Leave the draft's CI alone: CI and the review bots run once the PR is published, and your local checks stand in for them until then. Done when the draft links the ticket and its description covers every deviation.
 
 ## 4. Review
 
-Call the Skill tool with `pr-review` on the draft, once. It reviews the whole PR and settles its findings with the user.
+Call the Skill tool with `pr-review` on the draft, once, and act on what it returns:
 
 - **Back to Plan:** leave the PR in draft and report.
 - **Open questions**, because you run as a subagent: leave the PR in draft and report them, with the list of fixes.
-- **Fixes:** call the Skill tool with `implement` once more, with the whole list as its spec. This time its `code-review` covers only the fixes: the fixed point is the head that `pr-review` reviewed, and earlier commits of this session stay out. Fix what it finds; `pr-review` doesn't run again here.
+- **Fixes:** call the Skill tool with `implement` once more, with the whole list as its spec. This time its `code-review` covers only the fixes, instead of all commits of this session: the fixed point is the head that `pr-review` reviewed.
 - **Nothing to fix:** go on.
+
+Done when every fix is committed and every other finding is in the report with its reason.
 
 ## 5. Check
 

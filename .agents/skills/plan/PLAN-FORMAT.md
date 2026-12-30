@@ -35,4 +35,4 @@ Give a fresh subagent the ticket with the draft plan and read-only access to the
 >
 > What's missing, incorrect or unnecessary? Which behaviour, architecture, scope or verification decisions remain open? Leave ordinary implementation choices to the builder. Return only findings supported by the ticket or code; an empty list is valid.
 
-Reconcile each finding with the facts you gathered, tracing conflicting claims back to source. Correct factual gaps, return user decisions to grilling and update the draft. Repeat with a fresh checker after material changes. Publish when no substantiated gap remains.
+Reconcile each finding with the facts you gathered, tracing conflicting claims back to source. Correct factual gaps, return user decisions to grilling and update the draft. Repeat with a fresh checker after material changes.

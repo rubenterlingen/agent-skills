@@ -26,10 +26,12 @@ Call the Skill tool with `retro` for those sessions. Give it these candidates as
 
 - **Misses:** each right finding from CI, a bot, a colleague or the user after the PR was published. Which local review or check should have caught it, and what would make it do so next time?
 - **Plan changes:** each decision that was reopened after planning. Which question in the plan would have settled it?
-- **The CI review:** did `pr-review` in CI find anything proven on this PR that the local one had missed? Say so either way: it's what the user needs to decide whether to keep it on for their own PRs.
+- **The CI review:** did `pr-review` in CI find anything proven on this PR that the local one had missed?
 - **A production fix:** when the ticket fixes a problem in production, find the ticket and PR that introduced it, and ask the same of those: why did their plan, tests and reviews miss it?
 
 Back each candidate with the place in a log, comment or commit where it shows. Drop one that an existing rule or check already covers, unless that rule failed to fire; then the rule is the candidate.
+
+Done when each of `retro`'s categories and each point above has its candidates, or none.
 
 ## 3. Choose with the user
 
@@ -52,6 +54,8 @@ Keep improvements for one repo together in one PR unless the user wants them apa
 
 **Big.** Create a ticket in the tracker: the problem, the evidence, what was agreed in the grilling, and a link to the ticket it came from. It starts at `plan`.
 
+Done when every kept improvement has its PR or ticket.
+
 ## Report
 
-Each kept improvement with its PR or ticket, each dropped one in a line, whether the CI review found anything new, and the phases whose logs were missing.
+Each kept improvement with its PR or ticket, each dropped one in a line, whether the CI review found anything new or not (the user decides by it whether to keep it on for their own PRs), and the phases whose logs were missing.
