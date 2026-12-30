@@ -36,7 +36,14 @@ Done when every cross-system flow is traced from publisher to the field its cons
 
 Call the Skill tool with `grill-with-docs`, loading only the docs the workspace names for planning, plus the ADRs that touch the planned area. Open with the overlaps from step 3, and ask the user only what the code can't answer.
 
-Plan by stepwise refinement, one **layer** at a time: behaviour (what changes for the user or caller), modules (which are new or change), interactions (how they work together), interfaces (what callers must know). Start at the highest layer this ticket changes. A layer is settled once the user has agreed every decision in it; then open the next. Reopen a settled layer when a lower one disproves it. The plan ends at the interfaces; the builder designs what's behind them.
+Plan by **stepwise refinement**, one layer at a time:
+
+1. **Behaviour:** what changes for the user or caller.
+2. **Modules:** which ones are new or change.
+3. **Interactions:** how they work together.
+4. **Interfaces:** what callers must know.
+
+Start at the highest layer this ticket changes. A layer is settled once the user has agreed every decision in it; then open the next. Reopen a settled layer when a lower one disproves it. The plan ends at the interfaces; the builder designs what's behind them.
 
 In each layer, go through the **categories** in [PLAN-FORMAT.md](PLAN-FORMAT.md) and grill on the ones the ticket touches.
 
@@ -46,7 +53,7 @@ When a question needs something to look at or try, such as a UI or a state model
 
 Agree the test seams in the grilling: existing seams first, the highest seam possible, as few as possible (ideally one). Propose each with one line on what it catches and what it misses, as `tdd` asks. Name each by its concrete entry point: a test that wires its own dependencies below the real startup misses a registration the startup lacks.
 
-Size the ticket as the answers land: one builder should finish it in a single fresh context window. When it's bigger, show the user why, with the slices you'd cut. If they keep it whole, record that under **Decisions** and carry on. If they agree to split, this plan becomes a **spec**: settle the layers down to the interactions, take it through steps 5 and 6, then ask the user to run `to-tickets` in this chat, where the grilling is still in context, with this ticket as the source. Each new ticket gets its own plan, which starts below the layers the spec settled. Report this ticket's branch and any glossary or ADR commits on it, which the first slice should carry.
+Size the ticket as the answers land: one builder should finish it in a single fresh context window. When it's bigger, show the user why, with the slices you'd cut. If they keep it whole, record that under **Decisions** and carry on. If they agree to split, this plan becomes a **spec**: settle the layers down to the interactions, take it through steps 5 and 6, then ask the user to run `to-tickets` in this chat, where the grilling is still in context, with this ticket as the source. Leave `ready-for-agent` off the new tickets: each first gets its own plan, which starts below the layers the spec settled. Report this ticket's branch and any glossary or ADR commits on it, which the first slice should carry.
 
 Each time a glossary term or an ADR resolves, commit it on the ticket's branch and push. Done when the grilling frontier is empty, every layer is settled, the user has agreed the seams, and confirms you share an understanding.
 

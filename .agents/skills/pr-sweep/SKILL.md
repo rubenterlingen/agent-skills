@@ -40,7 +40,7 @@ Start every reply with the marker.
 
 Work in the PR's worktree, per the workspace rules; create it on a local branch tracking the PR's branch if it's missing. Read the repo's `AGENTS.md` and skills before changing code. Pull first; when the branch has moved on in a way you can't reconcile, skip the thread and report it.
 
-A thread that needs code or docs changed gets a **change**, which step 5 makes. Settle every thread of a PR before that.
+A thread that needs code or docs changed gets a **change**, which step 5 makes after you've gone through every thread of the PR. A thread that waits for an answer holds up only its own change.
 
 ### The user's comment
 

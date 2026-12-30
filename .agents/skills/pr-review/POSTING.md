@@ -9,7 +9,7 @@ Post without asking, on the user's PRs and on colleagues' alike:
 - each reproduced or established problem within the PR's scope, as one inline comment on the reviewed line: trigger, impact, evidence and, when verified, the fix;
 - each unconfirmed point whose answer could change the code, as a question.
 
-Follow the marker with `pr-review:`, so that `pr-sweep` can tell a finding from an agent's reply. Where a discussion already covers the finding, open or resolved, leave it there. Post comments only. With nothing to post, or an incomplete review, say so in the job's output.
+Follow the marker with `pr-review:`, so that `pr-sweep` can tell a finding from an agent's reply. Where a discussion already covers the finding, open or resolved, leave it there. Post comments only: the review neither votes nor blocks. With nothing to post, or an incomplete review, say so in the job's output.
 
 ## For the user
 

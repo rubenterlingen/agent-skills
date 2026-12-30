@@ -36,11 +36,19 @@ Done when every cross-system flow is traced from publisher to the field its cons
 
 Call the Skill tool with `grill-with-docs`, loading only the docs the workspace names for planning, plus the ADRs that touch the planned area. Open with the overlaps from step 3, and ask the user only what the code can't answer.
 
-Plan by stepwise refinement, one C4 **level** at a time: context (which systems and users are involved), containers (which applications and stores change, and how they talk), components (which are new or change, and how they work together), classes (the interfaces callers must know). Start at the highest level this ticket changes. A level is settled once the user has agreed every decision in it; then open the next. Reopen a settled level when a lower one disproves it. The plan ends at the interfaces; the builder designs what's behind them.
+Plan by **stepwise refinement**, one layer at a time. The first is in words, the others are the C4 levels:
 
-Call the Skill tool with `c4` to draw each level while you grill on it: the current state first, then the options where a picture helps the user choose, then the proposed change as a named diff. The user's request for this skill is the request for a visual session. When a level is settled, save its proposal on the ticket's branch.
+1. **Behaviour:** what changes for the user or caller.
+2. **Context:** which systems and users are involved.
+3. **Containers:** which applications and stores change, and how they talk.
+4. **Components:** which ones are new or change, and how they work together.
+5. **Classes:** the interfaces callers must know.
 
-In each level, go through the **categories** in [PLAN-FORMAT.md](../plan/PLAN-FORMAT.md) and grill on the ones the ticket touches.
+Start at the highest layer this ticket changes. A layer is settled once the user has agreed every decision in it; then open the next. Reopen a settled layer when a lower one disproves it. The plan ends at the interfaces; the builder designs what's behind them.
+
+Call the Skill tool with `c4` to draw each C4 level while you grill on it: the current state first, then the options where a picture helps the user choose, then the proposed change as a named diff. The user's request for this skill is the request for a visual session. When a C4 level is settled, save its proposal on the ticket's branch.
+
+In each layer, go through the **categories** in [PLAN-FORMAT.md](../plan/PLAN-FORMAT.md) and grill on the ones the ticket touches.
 
 When the ticket adds a module, changes an interface, or no existing test seam fits, call the Skill tool with `codebase-design` before proposing the interface or seam. Agree the interface with the user.
 
@@ -48,9 +56,9 @@ When a question needs something to look at or try, such as a UI or a state model
 
 Agree the test seams in the grilling: existing seams first, the highest seam possible, as few as possible (ideally one). Propose each with one line on what it catches and what it misses, as `tdd` asks. Name each by its concrete entry point: a test that wires its own dependencies below the real startup misses a registration the startup lacks.
 
-Size the ticket as the answers land: one builder should finish it in a single fresh context window. When it's bigger, show the user why, with the slices you'd cut. If they keep it whole, record that under **Decisions** and carry on. If they agree to split, this plan becomes a **spec**: settle the levels down to the components, take it through steps 5 and 6, then ask the user to run `to-tickets` in this chat, where the grilling is still in context, with this ticket as the source. Each new ticket gets its own plan, which starts below the levels the spec settled. Report this ticket's branch and any glossary or ADR commits on it, which the first slice should carry.
+Size the ticket as the answers land: one builder should finish it in a single fresh context window. When it's bigger, show the user why, with the slices you'd cut. If they keep it whole, record that under **Decisions** and carry on. If they agree to split, this plan becomes a **spec**: settle the layers down to the components, take it through steps 5 and 6, then ask the user to run `to-tickets` in this chat, where the grilling is still in context, with this ticket as the source. Leave `ready-for-agent` off the new tickets: each first gets its own plan, which starts below the layers the spec settled. Report this ticket's branch and any glossary or ADR commits on it, which the first slice should carry.
 
-Each time a glossary term or an ADR resolves, commit it on the ticket's branch and push. Done when the grilling frontier is empty, every level is settled and its proposal saved, the user has agreed the seams, and confirms you share an understanding.
+Each time a glossary term or an ADR resolves, commit it on the ticket's branch and push. Done when the grilling frontier is empty, every layer is settled, the proposal of each C4 level is saved, the user has agreed the seams, and confirms you share an understanding.
 
 ## 5. Write and challenge the plan
 
