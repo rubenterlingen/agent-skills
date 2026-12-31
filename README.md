@@ -8,7 +8,7 @@ I wrote about how I use them. In reading order:
 
 - **[AI has to guess what you mean](https://www.rubenterlingen.com/ai-has-to-guess-what-you-mean)**: why I let the agent ask questions before it starts, and how `/grill-me` does that.
 - **[The human-in-the-loop workflow](https://www.rubenterlingen.com/human-in-the-loop-workflow)**: the basic version, with four phases and one of Matt Pocock's skills in each. Start here if you're new to these skills.
-- **[The advanced human-in-the-loop workflow](https://www.rubenterlingen.com/advanced-human-in-the-loop-workflow)**: how I take a ticket to a merged PR with the skills in this repo, and where I make the decisions.
+- **[The advanced human-in-the-loop workflow](https://www.rubenterlingen.com/advanced-human-in-the-loop-workflow)**: how to take a ticket to a merged PR with the skills in this repo, and where a human decides.
 
 ## Install
 
