@@ -1,0 +1,5 @@
+interface:
+  display_name: "Plan with C4"
+  short_description: "Plan one ticket with C4 diagrams until a fresh agent could build it"
+policy:
+  allow_implicit_invocation: false

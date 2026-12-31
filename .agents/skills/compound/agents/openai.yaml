@@ -1,0 +1,5 @@
+interface:
+  display_name: "Compound"
+  short_description: "Turn one merged ticket into improvements for the next"
+policy:
+  allow_implicit_invocation: false

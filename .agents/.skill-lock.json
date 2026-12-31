@@ -33,14 +33,14 @@
       "updatedAt": "2026-12-28T10:34:28.946Z"
     },
     "code-review": {
-      "commit": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "installedAt": "2026-10-19T11:42:08.959Z",
-      "skillFolderHash": "6d6cf9478ad19b95ad74071570d8298edc748fcc",
+      "skillFolderHash": "a9a6c457e738cf5761263878fb5a85c80b464b62",
       "skillPath": "skills/engineering/code-review/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-07T08:55:30.531Z"
+      "updatedAt": "2026-12-30T12:32:03.383Z"
     },
     "codebase-design": {
       "installedAt": "2026-06-23T08:57:36.258Z",

@@ -1,6 +1,6 @@
 ---
 name: build
-description: Build one planned ticket, given its reference, through to a published PR that passed its local review.
+description: Build one planned ticket, given its reference, through to a published PR that was reviewed locally.
 disable-model-invocation: true
 icon: hammer
 color: green
@@ -14,34 +14,49 @@ Read the workspace's `AGENTS.md` first, and the `AGENTS.md` and skills of every 
 
 Fetch the ticket. Its plan is your spec. Move the ticket to the workspace's in-progress state.
 
-## 2. Build
+## 2. Implement
 
-Work in a worktree per the workspace rules, on the ticket's branch. Planning may already have pushed glossary and ADR commits to it; continue on top of them.
+Work in a worktree per the workspace rules, on the ticket's branch. Planning may already have pushed glossary and ADR commits, and a C4 proposal, to it; continue on top of them.
 
-Before you change behaviour, call the Skill tool with `tdd`. Run typechecking and single test files regularly as you go; the full suite waits for step 3. The seams under the ticket's **Tested at** are the pre-agreed seams; you may add a lower seam for a hard edge case, and list it in the report. A decision inside the plan's intent is yours: make it and keep it for the report. A decision only the user can make (a contract, stored data, the ticket's scope, dropping or replacing a seam the ticket names) goes to the report as an open question, or, run in a chat, to the user directly; build what doesn't depend on it, and stop when nothing is left.
+Call the Skill tool with `implement` for this ticket, once. While it runs, and for every later fix:
 
-Exercise the operation that actually enforces the behaviour through a real caller. If the agreed checks bypass it, add a check there or flag the gap. If evidence contradicts a settled decision, surface the conflict and its consequences for the user before proceeding on that premise.
+- **Seams:** the seams under the ticket's **Tested at** are the pre-agreed ones. You may add a lower seam for a hard edge case; list it in the report.
+- **Real caller:** exercise the operation that actually enforces the behaviour through a real caller. If the agreed checks bypass it, add a check there or flag the gap.
+- **Your decisions:** a decision inside the plan's intent is yours. Make it and keep it for the report.
+- **Back to Plan:** stop when the work needs a change of scope, a contract or an agreed decision, including dropping or replacing a seam the ticket names, or when evidence contradicts one. Report the conflict and its consequences; the ticket goes back to `plan` with its branch.
+- **The user's decisions:** any other choice only the user can make, such as one about stored data or behaviour that differs from the plan, goes to the user in a chat, or into the report as an open question. Build what doesn't depend on it, and stop when nothing is left.
 
-Push and open the PR as a **draft** as soon as you have a commit, so progress is visible and linked to the ticket. Leave the draft's CI alone: CI and the review bots run once the PR is published, and your local checks stand in for them until then.
+Done when every acceptance criterion and every builder check under **Verification** passes on the committed head.
 
-Proceed when every acceptance criterion and builder check passes; report blocking questions otherwise.
+## 3. Open the draft
 
-## 3. Check
+If the plan names a C4 proposal, apply it with `c4`, adjusted to what was built, and commit it, so the review sees the diagrams.
 
-Run the repo's prescribed pre-PR checks or, if none, its full build and test suite. Preserve diagnostics even on success. Compare warnings with the same checks on the base; treat new warnings as findings and flag an unavailable baseline. Done when every check passes on the committed head.
+Record each deviation the user approved in the ticket, and flag affected dependencies and rollout order. One still waiting for approval is an open question and keeps the PR in draft. Then push, write the PR description with `pr`, link the ticket and open the PR as a **draft**. Leave the draft's CI alone: CI and the review bots run once the PR is published, and your local checks stand in for them until then. Done when the draft links the ticket and its description covers every deviation.
 
 ## 4. Review
 
-Write the PR description with `pr` and link the ticket. Count every review attempt, including interrupted runs and resets. If a fix or another review is needed after round three, stop and escalate. Apply this gate before publishing:
+Call the Skill tool with `pr-review` on the draft, once, and act on what it returns:
 
-1. Reconcile approved behaviour deviations with the ticket and PR description. Flag affected dependencies and rollout order. Escalate missing approval or blocked updates.
-2. Run [code-review](../code-review/SKILL.md) on the tested commit with target SHA, ticket, PR description, commit messages, diagnostics and prior review records. Use this sibling explicitly; stop on a mandatory conflicting repo copy. Save each §6 record with the round number and dispositions for follow-ups.
-3. Close each substantive finding only with a verified fix, evidence disproving it or explicit user acceptance or deferral. Escalate unresolved claims. For fixes, commit, repeat §3's checks, push only if still a draft and repeat the gate with updated claims.
-4. Require a complete review of the tested candidate, resolved integration and all substantive findings accounted for.
+- **Back to Plan:** leave the PR in draft and report.
+- **Open questions**, because you run as a subagent: leave the PR in draft and report them, with the list of fixes.
+- **Fixes:** call the Skill tool with `implement` once more, with the whole list as its spec. This time its `code-review` covers only the fixes, instead of all commits of this session: the fixed point is the head that `pr-review` reviewed. Where a fix changes the design, update the PR's C4 diagrams too.
+- **Nothing to fix:** go on.
 
-## 5. Publish
+Done when every fix is committed and every other finding is in the report with its reason.
 
-Refresh both remote refs immediately before publishing. If either differs from the passing record, leave the PR in draft and return to §4 within the same round limit. Otherwise publish and move the ticket to the workspace's in-review state. From publish on, CI, bots and comments belong to `pr-sweep`. Report without waiting for them.
+## 5. Check
+
+Run the repo's prescribed pre-PR checks or, if none, its full build and test suite. Compare warnings with the same checks on the base; treat a new warning as a failure, and flag an unavailable baseline. After a fix, run the checks again. Done when every check passes on the committed head.
+
+## 6. Publish
+
+Push, update the PR description to what was built, and record any deviation approved since the draft in the ticket. Fetch the target and source branches again:
+
+- **Target moved** since the review: where the new commits touch something this PR relies on, or the reverse, merge the target in and repeat step 5.
+- **Source moved** by someone else: leave the PR in draft and report.
+
+Publish the PR and move the ticket to the workspace's in-review state. From here CI, its `pr-review`, bots and comments belong to `pr-sweep`. Report without waiting for them.
 
 ## Rules
 
@@ -52,14 +67,14 @@ Refresh both remote refs immediately before publishing. If either differs from t
 - Paste every number in the PR description and the report (commits, tests, findings) from a command run on the final head after the last push: `git rev-list --count <target>..HEAD`, the test runner's summary line. Where wording can do without a number, pick wording that can't go stale.
 - When a write to the remote (opening the PR, updating its description, posting a comment) is blocked or fails, read the remote's state before retrying: a write reported as rejected has been seen to run anyway.
 - Evidence from another repo comes from its freshly fetched remote head, and names that commit. When the fetch fails, that repo's evidence is missing: say so in the report, rather than reading a stale checkout.
-- When the same check still fails after three fixes, or the work needs a design decision the ticket doesn't make, stop and report **blocked** with what you tried, rather than grind on.
+- When the same check still fails after three fixes, stop and report **blocked** with what you tried, rather than grind on.
 - When you're told to stop, your next action is the report: commit, push and queue nothing more, end every process you started, and name each branch's head as the remote has it.
 
 ## Report
 
 - **PRs:** link and head commit of each.
 - **Tests:** what ran locally and the result.
-- **Review rounds:** each review record and what it fixed.
+- **Review:** what `pr-review` found: fixed, accepted by the user, or dismissed with the reason.
 - **Decisions:** each one you made, with its reason.
 - **Open questions:** multiple choice, recommended option first.
 - **Friction:** workarounds, retries, steps that failed.

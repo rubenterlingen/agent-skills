@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Plan one ticket in its own chat by grilling with the workspace's docs, until a fresh agent could build it from the ticket alone.
+description: Plan one ticket in words, in its own chat, until a fresh agent could build it from the ticket alone.
 disable-model-invocation: true
 icon: book-open
 color: purple
@@ -18,7 +18,7 @@ Fetch the ticket the user names and state its title. Without a reference, ask fo
 
 ## 2. Open the ticket's branch
 
-Create the ticket's branch and its worktree, named per the workspace, in the repo the work lands in. Done when the branch is pushed. Glossary and ADR edits land in this worktree, leaving the shared main checkout untouched; implementation continues on the same branch, so docs and code share one PR.
+Create the ticket's branch and its worktree, named per the workspace, in the repo the work lands in. When the ticket already has one, because `build` sent it back, continue on it and reopen only what its report says no longer holds. Done when the branch is pushed. Glossary and ADR edits land in this worktree, leaving the shared main checkout untouched; implementation continues on the same branch, so docs and code share one PR.
 
 ## 3. Gather the facts
 
@@ -34,36 +34,33 @@ Done when every cross-system flow is traced from publisher to the field its cons
 
 ## 4. Grill
 
-Call the Skill tool twice, for `grilling` and `domain-modeling`, loading only the docs the workspace names for planning, plus the ADRs that touch the planned area. Open with the overlaps from step 3, and ask the user only what the code can't answer.
+Call the Skill tool with `grill-with-docs`, loading only the docs the workspace names for planning, plus the ADRs that touch the planned area. Open with the overlaps from step 3, and ask the user only what the code can't answer.
 
-When the ticket adds a module, changes an interface, or no existing test seam fits, call the Skill tool with `codebase-design` before proposing the interface or seam. Agree the interface with the user: what callers must know, leaving the internals to the builder.
+Plan by **stepwise refinement**, one layer at a time:
+
+1. **Behaviour:** what changes for the user or caller.
+2. **Modules:** which ones are new or change.
+3. **Interactions:** how they work together.
+4. **Interfaces:** what callers must know.
+
+Start at the highest layer this ticket changes. A layer is settled once the user has agreed every decision in it; then open the next. Reopen a settled layer when a lower one disproves it. The plan ends at the interfaces; the builder designs what's behind them.
+
+In each layer, go through the **categories** in [PLAN-FORMAT.md](PLAN-FORMAT.md) and grill on the ones the ticket touches.
+
+When the ticket adds a module, changes an interface, or no existing test seam fits, call the Skill tool with `codebase-design` before proposing the interface or seam. Agree the interface with the user.
 
 When a question needs something to look at or try, such as a UI or a state model, offer a `prototype` and wait for the user's yes. Its outcome goes under **Decisions**, since planning has no real code to fold it into.
 
 Agree the test seams in the grilling: existing seams first, the highest seam possible, as few as possible (ideally one). Propose each with one line on what it catches and what it misses, as `tdd` asks. Name each by its concrete entry point: a test that wires its own dependencies below the real startup misses a registration the startup lacks.
 
-Size the ticket as the answers land: one builder should finish it in a single fresh context window. When it's bigger, stop and show the user why, with the slices you'd cut. If they agree to split, ask them to run `to-tickets` in this chat, where the grilling is still in context, with this ticket as the source. Planning this ticket ends there: report its branch and any glossary or ADR commits on it, which the first slice should carry. If they keep it whole, record that under **Decisions** and carry on.
+Size the ticket as the answers land: one builder should finish it in a single fresh context window. When it's bigger, show the user why, with the slices you'd cut. If they keep it whole, record that under **Decisions** and carry on. If they agree to split, this plan becomes a **spec**: settle the layers down to the interactions, take it through steps 5 and 6, then ask the user to run `to-tickets` in this chat, where the grilling is still in context, with this ticket as the source. Leave `ready-for-agent` off the new tickets: each first gets its own plan, which starts below the layers the spec settled. Report this ticket's branch and any glossary or ADR commits on it, which the first slice should carry.
 
-Each time a glossary term or an ADR resolves, commit it on the ticket's branch and push. Done when the grilling frontier is empty, the user has agreed the seams and any interface, and confirms you share an understanding.
+Each time a glossary term or an ADR resolves, commit it on the ticket's branch and push. Done when the grilling frontier is empty, every layer is settled, the user has agreed the seams, and confirms you share an understanding.
 
-## 5. Write the plan
+## 5. Write and challenge the plan
 
-Write the plan with `writing-for-agents`, for the agent that will build it: the tracker's ticket shape, plus three sections:
-
-- **Decisions:** each decision with its reason, including any agreed interface (inputs, results, errors, ordering). Add a short snippet where it is more exact than prose.
-- **Out of scope:** what the grilling ruled out or deferred that a builder could take for part of the ticket, each with its reason.
-- **Verification:** first **Tested at**, the agreed seams by entry point, each with what it catches and misses and the closest existing test to model the new one on, or "none"; then the check that proves the goal; then every check with who runs it, the builder before publishing or the user on a real environment. Make each check an automated test wherever a test can prove it; a check by hand covers only what no test in reach can (real data, a real backend), and says why.
-
-Write any agent file the plan produces (a skill, an `AGENTS.md`, a subagent definition) with `writing-for-agents` too. The ticket holds what any builder needs; agent-only details (worktree paths, skills to read) go in the builder's brief, written by whoever delegates the build.
-
-Give a fresh subagent the ticket with the draft plan and read-only access to the codebase, without the planning conversation. Ask:
-
-> Walk through implementation. What must be true for the intended outcome? Challenge material factual premises in both ticket and plan against actual callers. Which guarantees would change, and what still relies on them, including unchanged code? Could every proposed check pass while the outcome is wrong? Give a concrete example if so.
->
-> What's missing, incorrect or unnecessary? Which behaviour, architecture, scope or verification decisions remain open? Leave ordinary implementation choices to the builder. Return only findings supported by the ticket or code; an empty list is valid.
-
-Reconcile each finding with the evidence from step 3, tracing conflicting claims back to source. Correct factual gaps, return user decisions to grilling and update the draft. Repeat with a fresh checker after material changes. Publish when no substantiated gap remains.
+Write the plan in the shape [PLAN-FORMAT.md](PLAN-FORMAT.md) gives, then run its challenge. Done when a fresh checker finds no substantiated gap.
 
 ## 6. Publish
 
-Append the plan to the ticket's description under a `## Plan` heading, below the existing text, which stays as written; where the plan changed the scope, add a dated line saying so above `## Plan`. The whole plan, acceptance criteria included, lives in the description; leave the tracker's separate fields for them empty. Then move the ticket to the workspace's planned state. Done when you've told the user the ticket, its branch, and whether the workspace lets a plan this size be built here in this chat.
+Append the plan to the ticket's description under a `## Plan` heading, below the existing text, which stays as written; where the plan changed the scope, add a dated line saying so above `## Plan`. Revise a plan that is already there in place. The whole plan, acceptance criteria included, lives in the description; leave the tracker's separate fields for them empty. Then move the ticket to the workspace's planned state; a spec stays out of it, since its slices are what gets built. Done when you've told the user the ticket, its branch, and whether the workspace lets a plan this size be built here in this chat.
