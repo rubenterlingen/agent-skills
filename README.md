@@ -23,7 +23,7 @@ In Claude Code:
 
 Most of these skills are [Matt Pocock's](https://github.com/mattpocock/skills), and his repo is the best place to start.
 
-My own skills tie them together: [`/plan`](.agents/skills/plan/SKILL.md), [`/build`](.agents/skills/build/SKILL.md), [`/pr-review`](.agents/skills/pr-review/SKILL.md), [`/pr-sweep`](.agents/skills/pr-sweep/SKILL.md), [`/compound`](.agents/skills/compound/SKILL.md) and [`/c4`](.agents/skills/c4/SKILL.md). I also wrote [`/open-questions`](.agents/skills/open-questions/SKILL.md), which lists the questions still waiting for my answer.
+My own skills tie them together: [`/plan`](.agents/skills/plan/SKILL.md), [`/stepwise-refinement`](.agents/skills/stepwise-refinement/SKILL.md), [`/to-plan`](.agents/skills/to-plan/SKILL.md), [`/build`](.agents/skills/build/SKILL.md), [`/pr-review`](.agents/skills/pr-review/SKILL.md), [`/pr-sweep`](.agents/skills/pr-sweep/SKILL.md), [`/compound`](.agents/skills/compound/SKILL.md) and [`/c4`](.agents/skills/c4/SKILL.md). I also wrote [`/open-questions`](.agents/skills/open-questions/SKILL.md), which lists the questions still waiting for my answer.
 
 The others come from:
 

@@ -1,0 +1,3 @@
+interface:
+  display_name: "To Plan"
+  short_description: "Write the conversation down as a plan on its ticket"

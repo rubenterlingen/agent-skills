@@ -1,0 +1,3 @@
+interface:
+  display_name: "Stepwise Refinement"
+  short_description: "Design a change one layer at a time"
