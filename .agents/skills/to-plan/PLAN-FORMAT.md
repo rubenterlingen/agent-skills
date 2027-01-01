@@ -1,6 +1,6 @@
 # Plan format
 
-The shape of a plan and the challenge it has to survive, shared by `plan` and `plan-with-c4`.
+The shape of a plan and the challenge it has to survive.
 
 ## Categories
 

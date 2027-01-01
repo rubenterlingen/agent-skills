@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Plan one ticket in words, in its own chat, until a fresh agent could build it from the ticket alone.
+description: Plan one ticket, in its own chat, until a fresh agent could build it from the ticket alone.
 disable-model-invocation: true
 icon: book-open
 color: purple
@@ -34,18 +34,9 @@ Done when every cross-system flow is traced from publisher to the field its cons
 
 ## 4. Grill
 
-Call the Skill tool with `grill-with-docs`, loading only the docs the workspace names for planning, plus the ADRs that touch the planned area. Open with the overlaps from step 3, and ask the user only what the code can't answer.
+Call the Skill tool with `grilling`. When the repo the work lands in has a `GLOSSARY.md` or `GLOSSARY-MAP.md` at its root, call it with `domain-modeling` too; in any other repo, agreed terms and decisions go in the plan alone. Load only the docs the workspace names for planning, plus the ADRs that touch the planned area. Open with the overlaps from step 3, and ask the user only what the code can't answer.
 
-Plan by **stepwise refinement**, one layer at a time:
-
-1. **Behaviour:** what changes for the user or caller.
-2. **Modules:** which ones are new or change.
-3. **Interactions:** how they work together.
-4. **Interfaces:** what callers must know.
-
-Start at the highest layer this ticket changes. A layer is settled once the user has agreed every decision in it; then open the next. Reopen a settled layer when a lower one disproves it. The plan ends at the interfaces; the builder designs what's behind them.
-
-In each layer, go through the **categories** in [PLAN-FORMAT.md](PLAN-FORMAT.md) and grill on the ones the ticket touches.
+Call the Skill tool with `stepwise-refinement` before the first round, and grill one layer at a time as it says. In each layer, go through the **categories** in [PLAN-FORMAT.md](../to-plan/PLAN-FORMAT.md) and grill on the ones the ticket touches.
 
 When the ticket adds a module, changes an interface, or no existing test seam fits, call the Skill tool with `codebase-design` before proposing the interface or seam. Agree the interface with the user.
 
@@ -53,14 +44,10 @@ When a question needs something to look at or try, such as a UI or a state model
 
 Agree the test seams in the grilling: existing seams first, the highest seam possible, as few as possible (ideally one). Propose each with one line on what it catches and what it misses, as `tdd` asks. Name each by its concrete entry point: a test that wires its own dependencies below the real startup misses a registration the startup lacks.
 
-Size the ticket as the answers land: one builder should finish it in a single fresh context window. When it's bigger, show the user why, with the slices you'd cut. If they keep it whole, record that under **Decisions** and carry on. If they agree to split, this plan becomes a **spec**: settle the layers down to the interactions, take it through steps 5 and 6, then ask the user to run `to-tickets` in this chat, where the grilling is still in context, with this ticket as the source. Leave `ready-for-agent` off the new tickets: each first gets its own plan, which starts below the layers the spec settled. Report this ticket's branch and any glossary or ADR commits on it, which the first slice should carry.
+Size the ticket as the answers land: one builder should finish it in a single fresh context window. When it's bigger, show the user why, with the slices you'd cut. If they keep it whole, record that under **Decisions** and carry on. If they agree to split, this plan becomes a **spec**: settle the layers down to the components, take it through step 5, then ask the user to run `to-tickets` in this chat, where the grilling is still in context, with this ticket as the source. Leave `ready-for-agent` off the new tickets: each first gets its own plan, which starts below the layers the spec settled. Report this ticket's branch and any glossary or ADR commits on it, which the first slice should carry.
 
-Each time a glossary term or an ADR resolves, commit it on the ticket's branch and push. Done when the grilling frontier is empty, every layer is settled, the user has agreed the seams, and confirms you share an understanding.
+Each time a glossary term or an ADR resolves, commit it on the ticket's branch and push. Done when the grilling frontier is empty, `stepwise-refinement` is done, the user has agreed the seams, and confirms you share an understanding.
 
-## 5. Write and challenge the plan
+## 5. Write it down
 
-Write the plan in the shape [PLAN-FORMAT.md](PLAN-FORMAT.md) gives, then run its challenge. Done when a fresh checker finds no substantiated gap.
-
-## 6. Publish
-
-Append the plan to the ticket's description under a `## Plan` heading, below the existing text, which stays as written; where the plan changed the scope, add a dated line saying so above `## Plan`. Revise a plan that is already there in place. The whole plan, acceptance criteria included, lives in the description; leave the tracker's separate fields for them empty. Then move the ticket to the workspace's planned state; a spec stays out of it, since its slices are what gets built. Done when you've told the user the ticket, its branch, and whether the workspace lets a plan this size be built here in this chat.
+Call the Skill tool with `to-plan`. Done when the plan is on the ticket, and you've told the user whether the workspace lets a plan this size be built here in this chat.
